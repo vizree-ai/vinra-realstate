@@ -6,7 +6,10 @@ import Navbar from "@/components/CommonNavbar";
 export default function NavbarWrapper() {
   const pathname = usePathname();
 
-  if (pathname.startsWith("/kbr-prime/thank-you")) {
+  if (
+    pathname?.startsWith("/kbr-prime/thank-you") ||
+    pathname?.startsWith("/under-the-stars")
+  ) {
     return null;
   }
 
