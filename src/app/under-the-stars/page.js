@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import UnderTheStars from "@/components/UnderTheStars";
 
@@ -59,13 +61,12 @@ export const metadata = {
     images: ["https://www.vinraestates.com/under-the-stars/hero-entrance.webp"],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
+    nocache: true,
     googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      index: false,
+      follow: false,
     },
   },
 };
@@ -94,7 +95,7 @@ const jsonLdListing = {
   "@type": "RealEstateListing",
   name: "Under The Stars — Premium Villas by SSD Housing",
   description:
-    "4 BHK villa community at Nellukunte, Bisuvanahalli, North Bengaluru. Phase I spans 6 acres with 55% open space within a 30-acre master plan developed by SSD Housing and promoted by Vinra Estates.",
+    "4 BHK villa community at Nellukunte, Bisuvanahalli, North Bengaluru. Phase I spans 6 acres with 55% open space within a 20-acre master plan developed by SSD Housing and promoted by Vinra Estates.",
   url: PAGE_URL,
   image: "https://www.vinraestates.com/under-the-stars/hero-entrance.webp",
   provider: {
@@ -146,7 +147,7 @@ const jsonLdFaq = {
       name: "What configurations are available?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Under The Stars offers 4 BHK private villas across Ground, First, and Second levels with terrace spaces, spanning 1,871 Sq.Ft. to 4,736 Sq.Ft. across Phase I site dimensions.",
+        text: "Under The Stars offers 4 BHK private villas across Ground, First, and Second levels with terrace spaces, spanning 1,871 Sq.Ft. to 4,736 Sq.Ft. across 68 Phase I villas.",
       },
     },
     {
@@ -154,7 +155,7 @@ const jsonLdFaq = {
       name: "What is the size of the development?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Phase I covers 6 acres with 55% open space as part of a larger 30-acre master development across Phases I, II, and III.",
+        text: "Phase I covers 6 acres with 55% open space as part of a larger 20-acre master development across Phases I, II, and III.",
       },
     },
     {
@@ -170,7 +171,7 @@ const jsonLdFaq = {
       name: "How can I get the latest pricing?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Contact Vinra Estates through the enquiry form or call +91-6366699888 to receive verified pricing and current site availability.",
+        text: "Connect with the Vinra Estates advisory desk on this page or call +91-6366699888 to receive verified pricing and current villa availability.",
       },
     },
     {
@@ -178,7 +179,7 @@ const jsonLdFaq = {
       name: "Can I request a villa floor plan?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, individual Ground, First, and Second floor plans are displayed on the page and can also be requested from Vinra Estates by selecting Floor Plans in the enquiry form.",
+        text: "Yes, representative Ground, First, and Second floor plans are displayed on the page and the full 68-villa CAD dossier can be requested from Vinra Estates.",
       },
     },
     {
@@ -186,13 +187,33 @@ const jsonLdFaq = {
       name: "How can I schedule a site visit?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Select Site Visit in the enquiry form or call Vinra Estates on +91-6366699888 to arrange a visit to Under The Stars at Nellukunte.",
+        text: "Book a Site Visit on this page or call Vinra Estates on +91-6366699888 to arrange a guided visit to Under The Stars at Nellukunte.",
       },
     },
   ],
 };
 
-export default function UnderTheStarsPage() {
+export default async function UnderTheStarsPage() {
+  const headerList = await headers();
+  const rawHost = (
+    headerList.get("x-forwarded-host") ||
+    headerList.get("host") ||
+    ""
+  ).toLowerCase();
+  const hostname = rawHost.startsWith("[")
+    ? rawHost.slice(0, rawHost.indexOf("]") + 1)
+    : rawHost.split(":")[0];
+  const isLocalHost =
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname === "::1";
+
+  // Keep Under The Stars local-only until ready for live launch
+  if (process.env.VERCEL || !isLocalHost) {
+    notFound();
+  }
+
   return (
     <div
       className={`${cormorant.variable} ${plusJakarta.variable} uts-theme`}

@@ -32,7 +32,8 @@ export default function Footer() {
 
   if (
     pathname?.startsWith("/kbr-prime/thank-you") ||
-    pathname?.startsWith("/under-the-stars")
+    pathname?.startsWith("/under-the-stars") ||
+    pathname?.startsWith("/under-the-silver-moon")
   ) {
     return null;
   }

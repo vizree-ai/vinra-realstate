@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import {
   Expand,
@@ -9,219 +9,195 @@ import {
   ChevronRight,
   Maximize2,
   Layers,
+  FileText,
+  ArrowRight,
+  Images,
 } from "lucide-react";
 import { VILLA_FLOOR_PLANS, ARCHITECTURE_GALLERY } from "./villaData";
 import UnderTheStarsEnquiry from "./UnderTheStarsEnquiry";
 
-const FLOOR_PLAN_FILTERS = [
-  { id: "all", label: "All Villa Sites (42 Layouts)" },
-  { id: "boutique", label: "1,871 – 2,481 Sq.Ft." },
-  { id: "classic", label: "2,519 – 3,005 Sq.Ft." },
-  { id: "grand", label: "3,055 – 3,826 Sq.Ft." },
-  { id: "estate", label: "4,149 – 4,736 Sq.Ft." },
+const CURATED_TIER_META = [
+  {
+    id: "sites-10-21",
+    tier: "Grand 30×50 Series",
+    rangeLabel: "3,055 – 3,826 Sq.Ft. Range",
+  },
+  {
+    id: "site-28",
+    tier: "Signature Estate Series",
+    rangeLabel: "4,149 – 4,736 Sq.Ft. Range",
+  },
 ];
 
-const GALLERY_CATEGORIES = [
-  "All",
-  "Exterior Architecture",
-  "Villa Interiors",
-  "Living & Dining",
-  "Bedrooms",
-  "Kitchen",
-  "Private Terraces",
-  "Clubhouse",
-  "Landscape & Outdoor Spaces",
-];
+const CURATED_FLOOR_PLANS = CURATED_TIER_META.map((meta) => {
+  const match = VILLA_FLOOR_PLANS.find((p) => p.id === meta.id);
+  return match ? { ...match, ...meta } : null;
+}).filter(Boolean);
+
+const GALLERY_SUBHEADINGS = {
+  "Grand Community Entrance Gate":
+    "Exterior Architecture • Welcoming gated arrival landmark",
+  "Signature 3-Level Villa Facade":
+    "Exterior Architecture • Contemporary 4 BHK G+2 elevation with terraces",
+  "Boutique Villa Streetscape":
+    "Exterior Architecture • Landscaped residential avenue view",
+  "Aerial View of Phase I Enclave":
+    "Exterior Architecture • 6-acre Phase I enclave with 55% open space",
+  "Home-Bar Concept":
+    "Villa Interiors • Private hosting & entertainment lounge concept",
+};
+
+const FEATURED_GALLERY = ARCHITECTURE_GALLERY.slice(0, 5).map((item) => ({
+  ...item,
+  subheading:
+    GALLERY_SUBHEADINGS[item.title] || `${item.cat} • Under The Stars Brochure`,
+}));
 
 export default function VillasAndPlans() {
-  const [planGroup, setPlanGroup] = useState("all");
-  const [showAllPlans, setShowAllPlans] = useState(false);
-  const [planLightboxIdx, setPlanLightboxIdx] = useState(null);
-
-  const [galleryCat, setGalleryCat] = useState("All");
   const [galleryLightboxIdx, setGalleryLightboxIdx] = useState(null);
 
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedConfig, setSelectedConfig] = useState("");
   const [enquiryType, setEnquiryType] = useState("Floor Plans");
+  const [enquiryHeading, setEnquiryHeading] = useState("Request Villa Details");
+  const [enquiryDesc, setEnquiryDesc] = useState(
+    "Connect with Vinra Estates for official pricing, unit availability & CAD floor plans."
+  );
 
-  const filteredPlans = useMemo(() => {
-    if (planGroup === "all") return VILLA_FLOOR_PLANS;
-    return VILLA_FLOOR_PLANS.filter((p) => p.group === planGroup);
-  }, [planGroup]);
-
-  const visiblePlans =
-    planGroup === "all" && !showAllPlans
-      ? filteredPlans.slice(0, 9)
-      : filteredPlans;
-
-  const filteredGallery = useMemo(() => {
-    if (galleryCat === "All") {
-      // Deduplicate repeated images across categories in "All" view
-      const seen = new Set();
-      return ARCHITECTURE_GALLERY.filter((item) => {
-        if (seen.has(item.src)) return false;
-        seen.add(item.src);
-        return true;
-      });
-    }
-    return ARCHITECTURE_GALLERY.filter((item) => item.cat === galleryCat);
-  }, [galleryCat]);
-
-  const openEnquiry = (configText, type = "Floor Plans") => {
+  const openEnquiry = (
+    configText,
+    type = "Floor Plans",
+    headingText = "Request Villa Details",
+    descText = "Connect with Vinra Estates for official pricing, unit availability & CAD floor plans."
+  ) => {
     setSelectedConfig(configText);
     setEnquiryType(type);
+    setEnquiryHeading(headingText);
+    setEnquiryDesc(descText);
     setEnquiryOpen(true);
   };
 
   return (
     <>
-      {/* ================= 7. VILLA CONFIGURATIONS (ACTUAL FLOOR PLANS) ================= */}
+      {/* ================= 7. VILLA CONFIGURATIONS (CURATED REPRESENTATIVE FLOOR PLANS) ================= */}
       <section
         id="villa-plans"
         className="bg-[#0b1322] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 text-white scroll-mt-16"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <p className="text-xs font-semibold tracking-[3px] uppercase text-[#c9a65b]">
-              05 / Individual Villa Floor Plans (Sites 1–67)
-            </p>
             <h2 className="mt-2 uts-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-white leading-tight">
               Homes That Give You More Space to Live.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Each villa configuration in Under The Stars features distinct plot
-              dimensions and exact Floor-by-Floor areas across Ground, First, and
-              Second levels with private terraces. Click any brochure floor plan
-              sheet below to inspect full CAD room dimensions in high resolution.
+              Preview 2 representative 4 BHK G+2 villa typologies spanning Ground,
+              First, and Second levels with private terraces, or download the
+              complete 68-villa architectural dossier.
             </p>
           </div>
 
-          {/* SIZE TIER FILTERS */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {FLOOR_PLAN_FILTERS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => {
-                  setPlanGroup(f.id);
-                  setShowAllPlans(false);
-                }}
-                className={`rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
-                  planGroup === f.id
-                    ? "bg-[#c9a65b] text-[#091220] font-bold shadow-lg"
-                    : "bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          {/* INDIVIDUAL FLOOR PLAN CARDS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visiblePlans.map((plan, idx) => (
+          {/* 2 REPRESENTATIVE FLOOR PLAN CARDS */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
+            {CURATED_FLOOR_PLANS.map((plan) => (
               <article
                 key={plan.id}
                 className="rounded-2xl bg-[#101c30] border border-white/10 overflow-hidden flex flex-col justify-between hover:border-[#c9a65b]/50 transition"
               >
                 <div>
-                  {/* ACTUAL BROCHURE FLOOR PLAN THUMBNAIL (CLICK TO LIGHTBOX) */}
-                  <div
-                    onClick={() => setPlanLightboxIdx(idx)}
-                    className="relative aspect-[16/10] w-full bg-[#FAF7F2] cursor-zoom-in group overflow-hidden"
-                  >
+                  {/* ACTUAL BROCHURE FLOOR PLAN THUMBNAIL */}
+                  <div className="relative aspect-[16/10] w-full bg-[#FAF7F2] overflow-hidden">
                     <Image
                       src={plan.img}
-                      alt={`Under The Stars ${plan.title} 4 BHK Villa Floor Plan (${plan.plotSize}, ${plan.totalArea})`}
+                      alt={`Under The Stars ${plan.tier} (${plan.title}) 4 BHK Villa Floor Plan (${plan.plotSize}, ${plan.totalArea})`}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-300"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-contain p-3"
                     />
-                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#0b1322]/90 px-3 py-1 text-[11px] font-semibold text-[#e6c884] shadow">
-                      <Expand size={12} /> Enlarge Plan
+                    <span className="absolute top-3 left-3 rounded-full bg-[#0b1322]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[1.5px] text-[#e6c884] shadow">
+                      {plan.tier}
                     </span>
                   </div>
 
                   {/* EXACT DIMENSIONS & AREA SPECS */}
-                  <div className="p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-3.5">
+                  <div className="p-6">
+                    <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
                       <div>
-                        <p className="text-[11px] font-semibold tracking-widest uppercase text-[#c9a65b]">
-                          {plan.title}
-                        </p>
-                        <h3 className="mt-1 uts-serif text-2xl font-semibold text-white">
+
+                        <h3 className="mt-1 uts-serif text-2xl sm:text-3xl font-semibold text-white">
                           {plan.totalArea}
                         </h3>
                       </div>
-                      <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-200">
-                        {plan.totalSqm}
-                      </span>
+
                     </div>
 
-                    <div className="mt-3.5 flex items-center gap-4 text-xs text-slate-300">
+                    <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-300">
                       <span className="inline-flex items-center gap-1.5">
                         <Maximize2 size={13} className="text-[#c9a65b]" />
-                        Plot: <strong className="text-white">{plan.plotSize}</strong>
+                        Dimensions: <strong className="text-white">{plan.plotSize}</strong>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Layers size={13} className="text-[#c9a65b]" />4 BHK G+2
                       </span>
                     </div>
 
-                    <dl className="mt-4 space-y-1.5 text-xs text-slate-300">
-                      <div className="flex justify-between gap-2">
-                        <dt className="text-slate-400 shrink-0">Ground Floor:</dt>
-                        <dd className="text-right text-slate-100">{plan.gf}</dd>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <dt className="text-slate-400 shrink-0">First Floor:</dt>
-                        <dd className="text-right text-slate-100">{plan.ff}</dd>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <dt className="text-slate-400 shrink-0">2nd Floor &amp; Terrace:</dt>
-                        <dd className="text-right text-slate-100">{plan.sf}</dd>
-                      </div>
-                    </dl>
+
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 flex gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setPlanLightboxIdx(idx)}
-                    className="flex-1 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
-                  >
-                    View CAD Plan
-                  </button>
+                <div className="px-6 pb-6 flex gap-3">
+
                   <button
                     type="button"
                     onClick={() =>
-                      openEnquiry(`${plan.title} (${plan.plotSize}, ${plan.totalArea})`, "Price Details")
+                      openEnquiry(
+                        `${plan.tier} — ${plan.title} (${plan.plotSize}, ${plan.totalArea})`,
+                        "Floor Plans"
+                      )
                     }
                     className="flex-1 rounded-xl bg-[#c9a65b] hover:bg-[#d8b872] py-2.5 text-xs font-bold text-[#091220] transition cursor-pointer"
                   >
-                    Request Price
+                    Get Price &amp; Plan
                   </button>
                 </div>
               </article>
             ))}
           </div>
 
-          {planGroup === "all" && filteredPlans.length > 9 && (
-            <div className="mt-10 text-center">
+          {/* CLEAN CTA BANNER TO UNLOCK REMAINING VILLA PLANS */}
+          <div className="mt-12 max-w-4xl mx-auto rounded-3xl border border-[#c9a65b]/35 bg-gradient-to-br from-[#132038] to-[#0d1729] p-7 sm:p-10 text-center shadow-2xl">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#c9a65b]/15 border border-[#c9a65b]/40 text-[#e6c884]">
+              <FileText size={20} />
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[2.5px] text-[#c9a65b]">
+              Private Architectural Folio
+            </p>
+            <h3 className="mt-2 uts-serif text-2xl sm:text-3xl font-semibold text-white">
+              Unlock all Custom Villa Floor Plans
+            </h3>
+            <p className="mt-2.5 mx-auto max-w-2xl text-sm text-slate-300 leading-relaxed">
+              Shown above are 2 signature layouts—our complete Phase I enclave
+              features bespoke corner, east/west-facing, and garden-front layouts.
+              Request your personal CAD dossier to inspect and download every villa plan.
+            </p>
+            <div className="mt-6">
               <button
                 type="button"
-                onClick={() => setShowAllPlans((prev) => !prev)}
-                className="rounded-full border border-[#c9a65b]/60 bg-white/5 hover:bg-[#c9a65b] hover:text-[#091220] px-8 py-3 text-sm font-semibold text-[#e6c884] transition cursor-pointer"
+                onClick={() =>
+                  openEnquiry(
+                    "68 Villa Floor Plans",
+                    "Floor Plans",
+                    "Download 68 Villa Floor Plans",
+                    "Tell us where to send your curated folio of 68 bespoke CAD villa floor plans & official brochure."
+                  )
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a65b] hover:bg-[#d8b872] px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[1.5px] text-[#091220] shadow-lg transition cursor-pointer"
               >
-                {showAllPlans
-                  ? "Show Fewer Floor Plans"
-                  : `View All ${filteredPlans.length} Individual Villa Plans`}
+                Download All Floor Plans
+                <ArrowRight size={16} />
               </button>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -246,32 +222,13 @@ export default function VillasAndPlans() {
             </p>
           </div>
 
-          {/* 8 BROCHURE GALLERY CATEGORIES */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {GALLERY_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setGalleryCat(cat)}
-                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition cursor-pointer ${
-                  galleryCat === cat
-                    ? "bg-[#0b1322] text-[#e6c884] shadow"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-100"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* ASYMMETRIC EDITORIAL IMAGE GRID */}
+          {/* STARTING 5 CURATED EDITORIAL IMAGES (2 + 3 BALANCED GRID) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {filteredGallery.map((item, idx) => {
-              // Subtle editorial rhythm: feature every 4th card wider on desktop
+            {FEATURED_GALLERY.map((item, idx) => {
               const spanClass =
-                idx % 5 === 0
+                idx === 0
                   ? "md:col-span-7 aspect-[16/10]"
-                  : idx % 5 === 1
+                  : idx === 1
                     ? "md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[280px]"
                     : "md:col-span-4 aspect-[16/10]";
 
@@ -283,23 +240,23 @@ export default function VillasAndPlans() {
                 >
                   <Image
                     src={item.src}
-                    alt={`${item.title} — Under The Stars 4 BHK Villas by SSD Housing`}
+                    alt={`${item.title} — ${item.subheading}`}
                     fill
                     loading="lazy"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 40vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 45vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-2 text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                  <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[2px] text-[#e6c884]">
-                        {item.cat}
-                      </p>
-                      <h3 className="uts-serif text-lg sm:text-xl font-medium leading-snug">
+                      <h3 className="uts-serif text-xl sm:text-2xl font-semibold leading-snug text-white">
                         {item.title}
                       </h3>
+                      <p className="mt-1 text-xs sm:text-[13px] font-normal text-[#e6c884]/95 leading-snug">
+                        {item.subheading}
+                      </p>
                     </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm opacity-80 group-hover:opacity-100 transition">
                       <Expand size={14} />
                     </span>
                   </div>
@@ -307,95 +264,47 @@ export default function VillasAndPlans() {
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* FLOOR PLAN LIGHTBOX */}
-      {planLightboxIdx !== null && visiblePlans[planLightboxIdx] && (
-        <div
-          onClick={() => setPlanLightboxIdx(null)}
-          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/92 p-4 backdrop-blur-md"
-        >
-          <button
-            type="button"
-            onClick={() => setPlanLightboxIdx(null)}
-            aria-label="Close floor plan view"
-            className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0b1322] shadow-xl cursor-pointer"
-          >
-            <X size={20} />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setPlanLightboxIdx(
-                (planLightboxIdx - 1 + visiblePlans.length) % visiblePlans.length
-              );
-            }}
-            aria-label="Previous floor plan"
-            className="absolute left-3 sm:left-6 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#0b1322] shadow-xl cursor-pointer"
-          >
-            <ChevronLeft size={22} />
-          </button>
-
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-6xl rounded-3xl bg-white overflow-hidden shadow-2xl"
-          >
-            <div className="relative h-[72vh] w-full bg-[#FAF7F2]">
-              <Image
-                src={visiblePlans[planLightboxIdx].img}
-                alt={`${visiblePlans[planLightboxIdx].title} Architectural Floor Plan`}
-                fill
-                sizes="100vw"
-                className="object-contain p-3"
-              />
+          {/* CTA FOR COMPLETE HIGH-RES PHOTO LOOKBOOK */}
+          <div className="mt-12 max-w-4xl mx-auto rounded-3xl border border-[#d9c7ae] bg-white p-7 sm:p-10 text-center shadow-sm">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#0b1322] text-[#e6c884]">
+              <Images size={20} />
             </div>
-            <div className="bg-[#0b1322] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#c9a65b]">
-                  {visiblePlans[planLightboxIdx].title} • Plot:{" "}
-                  {visiblePlans[planLightboxIdx].plotSize}
-                </p>
-                <p className="uts-serif text-xl font-semibold">
-                  Total Area: {visiblePlans[planLightboxIdx].totalArea} (
-                  {visiblePlans[planLightboxIdx].totalSqm})
-                </p>
-              </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[2.5px] text-[#9b7631]">
+              Complete Visual Lookbook
+            </p>
+            <h3 className="mt-2 uts-serif text-2xl sm:text-3xl font-semibold text-[#0b1322]">
+              Experience Every Room Before You Visit
+            </h3>
+            <p className="mt-2.5 mx-auto max-w-2xl text-sm text-stone-600 leading-relaxed">
+              You’ve glimpsed 5 curated highlights above. Unlock our full
+              high-resolution lookbook to view &amp; download every interior
+              rendering—bedrooms, modular kitchens, dining lounges, private
+              terraces, rooftop clubhouse, and landscaped courts.
+            </p>
+            <div className="mt-6">
               <button
                 type="button"
-                onClick={() => {
-                  const p = visiblePlans[planLightboxIdx];
-                  setPlanLightboxIdx(null);
+                onClick={() =>
                   openEnquiry(
-                    `${p.title} (${p.plotSize}, ${p.totalArea})`,
-                    "Floor Plans"
-                  );
-                }}
-                className="rounded-xl bg-[#c9a65b] px-5 py-2.5 text-xs font-bold text-[#091220] cursor-pointer"
+                    "All Gallery Images & Brochure",
+                    "Download Brochure",
+                    "Download Complete Visual Lookbook",
+                    "Tell us where to send the high-resolution Under The Stars photo collection featuring bedrooms, kitchens, clubhouse & private terraces."
+                  )
+                }
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0b1322] hover:bg-[#192842] px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[1.5px] text-[#e6c884] shadow-lg transition cursor-pointer"
               >
-                Request Details for {visiblePlans[planLightboxIdx].title}
+                Unlock &amp; Download All Photos
+                <ArrowRight size={16} />
               </button>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setPlanLightboxIdx((planLightboxIdx + 1) % visiblePlans.length);
-            }}
-            aria-label="Next floor plan"
-            className="absolute right-3 sm:right-6 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#0b1322] shadow-xl cursor-pointer"
-          >
-            <ChevronRight size={22} />
-          </button>
         </div>
-      )}
+      </section>
 
       {/* GALLERY LIGHTBOX */}
-      {galleryLightboxIdx !== null && filteredGallery[galleryLightboxIdx] && (
+      {galleryLightboxIdx !== null && FEATURED_GALLERY[galleryLightboxIdx] && (
         <div
           onClick={() => setGalleryLightboxIdx(null)}
           className="fixed inset-0 z-[999] flex items-center justify-center bg-black/92 p-4 backdrop-blur-md"
@@ -414,8 +323,8 @@ export default function VillasAndPlans() {
             onClick={(e) => {
               e.stopPropagation();
               setGalleryLightboxIdx(
-                (galleryLightboxIdx - 1 + filteredGallery.length) %
-                  filteredGallery.length
+                (galleryLightboxIdx - 1 + FEATURED_GALLERY.length) %
+                FEATURED_GALLERY.length
               );
             }}
             aria-label="Previous gallery image"
@@ -428,27 +337,44 @@ export default function VillasAndPlans() {
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-5xl rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl"
           >
-            <div className="relative h-[72vh] w-full">
+            <div className="relative h-[70vh] w-full">
               <Image
-                src={filteredGallery[galleryLightboxIdx].src}
-                alt={filteredGallery[galleryLightboxIdx].title}
+                src={FEATURED_GALLERY[galleryLightboxIdx].src}
+                alt={FEATURED_GALLERY[galleryLightboxIdx].title}
                 fill
                 sizes="100vw"
                 className="object-contain"
               />
             </div>
-            <div className="bg-[#0b1322] text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-[#0b1322] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-[#c9a65b]">
-                  {filteredGallery[galleryLightboxIdx].cat}
+                <p className="uts-serif text-lg sm:text-xl font-semibold">
+                  {FEATURED_GALLERY[galleryLightboxIdx].title}
                 </p>
-                <p className="uts-serif text-lg font-medium">
-                  {filteredGallery[galleryLightboxIdx].title}
+                <p className="text-xs text-[#e6c884]">
+                  {FEATURED_GALLERY[galleryLightboxIdx].subheading}
                 </p>
               </div>
-              <span className="text-xs text-slate-300">
-                {galleryLightboxIdx + 1} / {filteredGallery.length}
-              </span>
+              <div className="flex items-center gap-4">
+                <span className="text-xs text-slate-300">
+                  {galleryLightboxIdx + 1} / {FEATURED_GALLERY.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGalleryLightboxIdx(null);
+                    openEnquiry(
+                      "All Gallery Images & Brochure",
+                      "Download Brochure",
+                      "Download Complete Visual Lookbook",
+                      "Tell us where to send the high-resolution Under The Stars photo collection featuring bedrooms, kitchens, clubhouse & private terraces."
+                    );
+                  }}
+                  className="rounded-xl bg-[#c9a65b] px-4 py-2 text-xs font-bold text-[#091220] cursor-pointer"
+                >
+                  Download All Photos
+                </button>
+              </div>
             </div>
           </div>
 
@@ -457,7 +383,7 @@ export default function VillasAndPlans() {
             onClick={(e) => {
               e.stopPropagation();
               setGalleryLightboxIdx(
-                (galleryLightboxIdx + 1) % filteredGallery.length
+                (galleryLightboxIdx + 1) % FEATURED_GALLERY.length
               );
             }}
             aria-label="Next gallery image"
@@ -472,8 +398,8 @@ export default function VillasAndPlans() {
         open={enquiryOpen}
         setOpen={setEnquiryOpen}
         variant="popup"
-        heading="Request Villa Details"
-        description="Connect with Vinra Estates for official pricing, unit availability & CAD floor plans."
+        heading={enquiryHeading}
+        description={enquiryDesc}
         buttonText="GET PROJECT DETAILS"
         defaultConfig={selectedConfig}
         defaultEnquiryType={enquiryType}

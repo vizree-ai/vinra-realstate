@@ -83,8 +83,8 @@ export default function HeroSection() {
       {/* ================= LUXURY FLOATING CAPSULE NAVBAR (TRANSPARENT ON HERO) ================= */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-            ? "bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E6DED3] shadow-[0_6px_24px_rgba(43,34,27,0.06)]"
-            : "bg-transparent border-b border-transparent"
+          ? "bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E6DED3] shadow-[0_6px_24px_rgba(43,34,27,0.06)]"
+          : "bg-transparent border-b border-transparent"
           }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-4">
@@ -101,7 +101,7 @@ export default function HeroSection() {
                 width={110}
                 height={60}
                 priority
-                className="w-[88px] md:w-[108px] h-auto object-contain"
+                className="w-[88px] md:w-[108px] h-auto object-cover"
               />
             </Link>
 
@@ -130,8 +130,8 @@ export default function HeroSection() {
                   href={item.href}
                   onClick={(e) => handleAnchorClick(e, item.href, item.id)}
                   className={`whitespace-nowrap rounded-full px-3.5 lg:px-4 py-2 text-[13px] font-semibold tracking-wide transition-all duration-200 ${isActive
-                      ? "bg-[#EFE7DA] text-[#5B432C] shadow-xs"
-                      : "text-[#2B221B] hover:bg-[#F6F1E9] hover:text-[#5B432C]"
+                    ? "bg-[#EFE7DA] text-[#5B432C] shadow-xs"
+                    : "text-[#2B221B] hover:bg-[#F6F1E9] hover:text-[#5B432C]"
                     }`}
                 >
                   {item.label}
@@ -240,8 +240,8 @@ export default function HeroSection() {
 
         {/* HERO CONTENT (CENTERED IN MIDDLE WITH BALANCED TOP & BOTTOM SPACE) */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between py-3 sm:py-5 lg:py-6">
-          {/* COMPACT PROJECT WORDMARK ROW */}
-          <div className="flex items-center justify-start md:justify-end shrink-0">
+          {/* COMPACT PROJECT WORDMARK & RERA ROW */}
+          <div className="flex flex-col items-start md:items-end shrink-0">
             <div className="w-[140px] sm:w-[175px] xl:w-[195px]">
               <Image
                 src="/under-the-stars/logo-under-the-stars-dark.webp"
@@ -252,6 +252,9 @@ export default function HeroSection() {
                 className="h-auto w-full object-contain"
               />
             </div>
+            <p className="mt-1 text-[9.5px] sm:text-[10.5px] font-semibold tracking-wide text-[#5B432C] bg-white/75 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-[#D8CEC0]/70">
+              RERA: PRM/KA/RERA/1251/472/PR/290126/008434
+            </p>
           </div>
 
           {/* EDITORIAL COPY, HIGHLIGHTS & TWO SIDE-BY-SIDE ACTION PILLS */}
@@ -315,7 +318,7 @@ export default function HeroSection() {
               <div className="flex flex-col items-center text-center py-0.5 pl-1.5 sm:pl-4">
                 <Layers size={16} strokeWidth={1.75} className="text-[#5B432C] mb-1 sm:mb-1.5" />
                 <span className="text-[10px] sm:text-xs font-semibold text-[#2B221B] leading-tight sm:leading-snug">
-                  30-Acre <br className="sm:hidden" />
+                  20-Acre <br className="sm:hidden" />
                   Development
                 </span>
               </div>
@@ -353,69 +356,69 @@ export default function HeroSection() {
           <div className="hidden md:block h-4 shrink-0" aria-hidden="true" />
         </div>
 
-                      {/* BOTTOM FROSTED ATTRIBUTION BAR MATCHING REFERENCE IMAGE 2 */}
-                      <div className="relative z-10 w-full shrink-0 border-t border-[#E6DED3] bg-white/90 sm:bg-white/80 backdrop-blur-md">
-                        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-center sm:justify-between gap-4">
-                          <div className="flex w-full sm:w-auto items-center justify-around sm:justify-start gap-3 sm:gap-7">
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <Image
-                                src="/under-the-stars/ssd-logo.webp"
-                                alt="SSD Housing — Developer Logo"
-                                width={90}
-                                height={36}
-                                className="h-5 sm:h-7 w-auto object-contain"
-                              />
-                              <div className="leading-tight">
-                                <p className="text-[8px] sm:text-[9px] font-semibold tracking-[1.5px] sm:tracking-[1.8px] uppercase text-[#7A6B5D]">
-                                  A PROJECT BY
-                                </p>
-                                <p className="text-xs sm:text-sm font-bold text-[#2B221B]">
-                                  SSD Housing
-                                </p>
-                              </div>
-                            </div>
+        {/* BOTTOM FROSTED ATTRIBUTION BAR MATCHING REFERENCE IMAGE 2 */}
+        <div className="relative z-10 w-full shrink-0 border-t border-[#E6DED3] bg-white/90 sm:bg-white/80 backdrop-blur-md">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-center sm:justify-between gap-4">
+            <div className="flex w-full sm:w-auto items-center justify-around sm:justify-start gap-3 sm:gap-7">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Image
+                  src="/under-the-stars/ssd-logo.webp"
+                  alt="SSD Housing — Developer Logo"
+                  width={90}
+                  height={36}
+                  className="h-5 sm:h-7 w-auto object-contain"
+                />
+                <div className="leading-tight">
+                  <p className="text-[8px] sm:text-[9px] font-semibold tracking-[1.5px] sm:tracking-[1.8px] uppercase text-[#7A6B5D]">
+                    A PROJECT BY
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-[#2B221B]">
+                    SSD Housing
+                  </p>
+                </div>
+              </div>
 
-                            <div className="h-6 sm:h-7 w-px bg-[#D8CEC0]" />
+              <div className="h-6 sm:h-7 w-px bg-[#D8CEC0]" />
 
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <Image
-                                src="/logo.webp"
-                                alt="Vinra Estates — Official Promoter Logo"
-                                width={78}
-                                height={42}
-                                className="h-5 sm:h-7 w-auto object-contain"
-                              />
-                              <div className="leading-tight">
-                                <p className="text-[8px] sm:text-[9px] font-semibold tracking-[1.5px] sm:tracking-[1.8px] uppercase text-[#7A6B5D]">
-                                  PROMOTED BY
-                                </p>
-                                <p className="text-xs sm:text-sm font-bold text-[#2B221B]">
-                                  Vinra Estates
-                                </p>
-                              </div>
-                            </div>
-                          </div>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Image
+                  src="/logo.webp"
+                  alt="Vinra Estates — Official Promoter Logo"
+                  width={78}
+                  height={42}
+                  className="h-5 sm:h-7 w-auto object-contain"
+                />
+                <div className="leading-tight">
+                  <p className="text-[8px] sm:text-[9px] font-semibold tracking-[1.5px] sm:tracking-[1.8px] uppercase text-[#7A6B5D]">
+                    PROMOTED BY
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-[#2B221B]">
+                    Vinra Estates
+                  </p>
+                </div>
+              </div>
+            </div>
 
-                          <a
-                            href="tel:+916366699888"
-                            className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[#5B432C] hover:text-[#2B221B] transition"
-                          >
-                            <Phone size={13} />
-                            <span>Vinra Helpline: 6366699888</span>
-                          </a>
-                        </div>
-                      </div>
-                    </section>
+            <a
+              href="tel:+916366699888"
+              className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[#5B432C] hover:text-[#2B221B] transition"
+            >
+              <Phone size={13} />
+              <span>Contact Us: 6366699888</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-                    <UnderTheStarsEnquiry
-                      open={enquiryOpen}
-                      setOpen={setEnquiryOpen}
-                      variant="popup"
-                      heading={modalState.heading}
-                      description={modalState.description}
-                      buttonText={modalState.buttonText}
-                      defaultEnquiryType={modalState.enquiryType}
-                    />
-                  </>
-                  );
+      <UnderTheStarsEnquiry
+        open={enquiryOpen}
+        setOpen={setEnquiryOpen}
+        variant="popup"
+        heading={modalState.heading}
+        description={modalState.description}
+        buttonText={modalState.buttonText}
+        defaultEnquiryType={modalState.enquiryType}
+      />
+    </>
+  );
 }

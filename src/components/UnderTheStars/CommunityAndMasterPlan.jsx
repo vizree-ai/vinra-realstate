@@ -17,25 +17,25 @@ const overviewStats = [
   { figure: "6 ACRES", label: "Phase I Development" },
   { figure: "4 BHK", label: "Villa Living" },
   { figure: "55%", label: "Open Space" },
-  { figure: "30 ACRES", label: "Overall Development Across Three Phases" },
+  { figure: "20 ACRES", label: "Overall Development Across Three Phases" },
 ];
 
 const masterPlanZones = [
   {
     icon: Home,
-    code: "Sites 1–67",
-    title: "67 Private 4 BHK Villa Sites",
+    code: "68 Villas",
+    title: "68 Private 4 BHK Villas",
     desc: "Organized along shaded internal avenues with twin covered parking bays, home-lift provisions, and private rooftop terraces.",
   },
   {
     icon: Trees,
-    code: "Zone 68*",
+    code: "Park & Greens",
     title: "Central Landscaped Park & Greens",
     desc: "55% open-to-sky living anchoring botanical lawns, tranquil walking tracks, and shaded outdoor seating.",
   },
   {
     icon: Building2,
-    code: "Zone 69*",
+    code: "Clubhouse",
     title: "Multi-Level Community Clubhouse",
     desc: "Equipped with rooftop swimming pool, gymnasium, indoor games, library, PlayStation lounge, and co-working spaces.",
   },
@@ -115,7 +115,7 @@ export default function CommunityAndMasterPlan() {
                 life, offering space for shared experiences and private moments.
               </p>
               <p className="text-sm text-stone-600 leading-relaxed">
-                Phase I comprises 67 planned villa sites nestled along shaded internal
+                Phase I comprises 68 private 4 BHK villas nestled along shaded internal
                 avenues, a central green park, outdoor sports courts, and a dedicated
                 community clubhouse—giving every household unhurried privacy without
                 losing the warmth of a gated neighbourhood.
@@ -174,17 +174,17 @@ export default function CommunityAndMasterPlan() {
             <p className="mt-4 text-stone-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
               Every detail at <strong>Under The Stars</strong> is thoughtfully planned
               around <strong>55% open space</strong> across <strong>6 acres (Phase I)</strong>—bringing
-              67 private 4 BHK villa plots, wide landscaped avenues, a central green park,
+              68 private 4 BHK villas, wide landscaped avenues, a central green park,
               and a multi-level clubhouse together for elevated family living.
             </p>
 
             {/* TRUST TAGS */}
             <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mt-7">
               {[
-                "67 Private Villa Plots (Sites 1–67)",
-                "Central Park (Zone 68*)",
-                "Clubhouse & Pool (Zone 69*)",
-                "Part of 30-Acre Vision",
+                "68 Private 4 BHK Villas",
+                "Central Landscaped Park",
+                "Clubhouse & Rooftop Pool",
+                "Part of 20-Acre Vision",
               ].map((tag) => (
                 <span
                   key={tag}
@@ -225,21 +225,20 @@ export default function CommunityAndMasterPlan() {
               aria-label={
                 masterPlanUnlocked
                   ? "View full-resolution Master Plan"
-                  : "Click image to fill enquiry form and unlock HD Master Plan"
+                  : "Click image to unlock and view HD Master Plan"
               }
               className="relative rounded-[24px] md:rounded-[34px] overflow-hidden shadow-[0_25px_75px_rgba(0,0,0,0.18)] border border-white/60 bg-white cursor-pointer group"
             >
               <div className="relative w-full h-[360px] sm:h-[460px] md:h-[600px]">
                 <Image
                   src="/under-the-stars/master-plan.webp"
-                  alt="Under The Stars Phase I Master Plan showing Sites 1 to 67 and Clubhouse"
+                  alt="Under The Stars Phase I Master Plan showing 68 4 BHK Villas and Clubhouse"
                   fill
                   sizes="(max-width: 1024px) 100vw, 1200px"
-                  className={`object-cover md:object-contain transition-all duration-700 ${
-                    masterPlanUnlocked
-                      ? "blur-0 scale-100 group-hover:scale-[1.02]"
-                      : "blur-[5px] group-hover:blur-[2px] scale-105"
-                  }`}
+                  className={`object-cover md:object-contain transition-all duration-700 ${masterPlanUnlocked
+                    ? "blur-0 scale-100 group-hover:scale-[1.02]"
+                    : "blur-[5px] group-hover:blur-[2px] scale-105"
+                    }`}
                 />
 
                 {/* KBR DARK GRADIENT OVERLAY + GOLD AMBIENCE */}
@@ -251,7 +250,7 @@ export default function CommunityAndMasterPlan() {
                   <p className="uppercase tracking-[3px] md:tracking-[4px] text-[#d4b483] text-[10px] sm:text-xs md:text-sm font-semibold mb-2">
                     {masterPlanUnlocked
                       ? "HD Blueprint Ready"
-                      : "Click Image & Fill Form to View"}
+                      : "Exclusive Architectural Preview"}
                   </p>
 
                   <h4 className="text-white uts-serif text-2xl sm:text-4xl md:text-5xl font-semibold leading-tight max-w-3xl">
@@ -260,11 +259,11 @@ export default function CommunityAndMasterPlan() {
                   </h4>
 
                   <p className="mt-3 text-white/90 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl">
-                    67 private villa plots, central green park, community clubhouse,
+                    68 private 4 BHK villas, central green park, community clubhouse,
                     shaded internal avenues, and dedicated sports courts across 6
                     acres.{" "}
                     {!masterPlanUnlocked &&
-                      "Click anywhere on this image and fill the short form to view the clear HD Master Plan & get more villa layouts."}
+                      "Tap anywhere on the blueprint to unlock crystal-clear villa numbering, HD Master Plan download & custom floor plans."}
                   </p>
 
                   <div className="mt-5 md:mt-7 flex flex-wrap items-center gap-3">
@@ -282,7 +281,7 @@ export default function CommunityAndMasterPlan() {
                           <span>View Full-Size Master Plan</span>
                         </>
                       ) : (
-                        <span>Download / Unlock Master Plan</span>
+                        <span>Download</span>
                       )}
                     </button>
 
@@ -331,9 +330,9 @@ export default function CommunityAndMasterPlan() {
         open={unlockModalOpen}
         setOpen={setUnlockModalOpen}
         variant="popup"
-        heading="Unlock HD Master Plan & Brochure"
-        description="Fill in your details below to immediately view the clear Master Plan and receive complete villa layouts & pricing."
-        buttonText="Unlock Master Plan & Details"
+        heading="Unlock & Download HD Master Plan"
+
+        buttonText="Unlock & View Master Plan"
         defaultEnquiryType="Download Brochure"
         onSuccess={() => {
           setMasterPlanUnlocked(true);

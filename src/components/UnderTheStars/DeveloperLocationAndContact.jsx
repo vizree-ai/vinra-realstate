@@ -11,9 +11,7 @@ import {
   TrainFront,
   Phone,
   ChevronDown,
-  Expand,
   X,
-  ExternalLink,
   MessageSquare,
 } from "lucide-react";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
@@ -55,15 +53,6 @@ const locationCategories = [
   },
 ];
 
-const completedProjects = [
-  { name: "Sai Optimus Gold", type: "Commercial / Bengaluru" },
-  { name: "Sai Sunrise", type: "Commercial / Bengaluru" },
-  { name: "Sai Celesta", type: "Commercial / Bengaluru" },
-  { name: "Sai Venkatadri", type: "Residential / Bengaluru" },
-  { name: "Sai Venkataram", type: "Commercial / Bengaluru" },
-  { name: "Emerald Janeshwar", type: "Residential / Bengaluru" },
-];
-
 const faqs = [
   {
     q: "Where is Under The Stars located?",
@@ -71,15 +60,15 @@ const faqs = [
   },
   {
     q: "Who is the developer of Under The Stars?",
-    a: "Under The Stars is a residential villa project developed by SSD Housing (founded by Mr. V. Purushotham in the early 1990s with 30+ years of experience and 60+ delivered projects in Bengaluru). It is officially promoted by Vinra Estates.",
+    a: "Under The Stars is a residential villa project developed by SSD Housing. It is officially promoted by Vinra Estates.",
   },
   {
     q: "What configurations are available?",
-    a: "Under The Stars offers 4 BHK private boutique villas across Ground, First, and Second levels with individual terrace areas. Across Phase I (Sites 1–67), configurations vary by site plot dimensions, spanning from 1,871 Sq.Ft. up to 4,736 Sq.Ft.",
+    a: "Under The Stars offers 4 BHK private boutique villas across Ground, First, and Second levels with individual terrace areas. Across Phase I (68 Villas), configurations vary by villa dimensions, spanning from 1,871 Sq.Ft. up to 4,736 Sq.Ft.",
   },
   {
     q: "What is the size of the development?",
-    a: "Phase I of Under The Stars spans 6 acres with 55% open space and forms part of a larger 30-acre master development described across Phases I, II, and III in the project brochure.",
+    a: "Phase I of Under The Stars spans 6 acres with 55% open space and forms part of a larger 20-acre master development described across Phases I in the project brochure.",
   },
   {
     q: "What amenities are available?",
@@ -87,15 +76,15 @@ const faqs = [
   },
   {
     q: "How can I get the latest pricing?",
-    a: "Pricing varies by site number, plot dimensions, and phase. Please submit the enquiry form above or call the Vinra Estates Real Estate Helpline at 6366699888 for verified current pricing and unit availability.",
+    a: "Pricing varies by dimensions, and phase. Request a private price sheet on this page or call Vinra Estates at 6366699888 for verified current pricing and unit availability.",
   },
   {
     q: "Can I request a villa floor plan?",
-    a: "Yes. You can view every individual Ground, First, and Second floor CAD plan in the Villa Configurations section above, or select 'Floor Plans' in the Vinra Estates enquiry form to receive the downloadable brochure set directly.",
+    a: "Yes. You can preview representative Ground, First, and Second floor CAD plans above, or request the Floor Plans dossier from Vinra Estates to receive and download all bespoke villa blueprints directly.",
   },
   {
     q: "How can I schedule a site visit?",
-    a: "You can schedule a guided visit to Under The Stars at Nellukunte by selecting 'Site Visit' in the enquiry form, calling Vinra Estates at 6366699888, or reaching out via WhatsApp.",
+    a: "You can schedule a guided private tour of Under The Stars at Nellukunte by choosing Site Visit on this page, calling Vinra Estates at 6366699888, or reaching out via WhatsApp.",
   },
 ];
 
@@ -121,7 +110,7 @@ function LazyNorthBengaluruMap() {
   return (
     <div
       ref={containerRef}
-      className="relative h-[380px] sm:h-[420px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#0b1322] shadow-md flex items-center justify-center"
+      className="relative h-[360px] sm:h-[420px] lg:h-full lg:min-h-[420px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#0b1322] shadow-md flex items-center justify-center"
     >
       {shouldLoad ? (
         <iframe
@@ -155,7 +144,6 @@ function LazyNorthBengaluruMap() {
 }
 
 export default function DeveloperLocationAndContact() {
-  const [mapLightbox, setMapLightbox] = useState(false);
   const [activeFaq, setActiveFaq] = useState(0);
   const [floatingEnquiryOpen, setFloatingEnquiryOpen] = useState(false);
   const [policyModal, setPolicyModal] = useState(null);
@@ -184,180 +172,52 @@ export default function DeveloperLocationAndContact() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-            {locationCategories.map((cat, idx) => {
-              const Icon = cat.icon;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-stone-200/90 bg-[#FAF7F2] p-6"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0b1322] text-[#e6c884] mb-4">
-                    <Icon size={18} />
-                  </div>
-                  <h3 className="uts-serif text-xl font-semibold text-[#0b1322]">
-                    {cat.title}
-                  </h3>
-                  <ul className="mt-3 space-y-2 text-xs sm:text-sm text-stone-700">
-                    {cat.items.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#9b7631] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* BROCHURE LOCATION DIAGRAM + INTERACTIVE MAP */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <div
-              onClick={() => setMapLightbox(true)}
-              className="relative h-[380px] sm:h-[420px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-[#FAF7F2] shadow-md cursor-zoom-in group"
-            >
-              <Image
-                src="/under-the-stars/location-diagram.webp"
-                alt="Under The Stars Brochure Location Map — Nellukunte, Bisuvanahalli, SH-09"
-                fill
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[2px] text-[#e6c884]">
-                    Brochure Location Diagram (Not to Scale)
-                  </p>
-                  <p className="text-sm font-medium">
-                    Nellukunte • SH-09 • Marasandra Junction
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#0b1322]">
-                  <Expand size={12} /> Zoom
-                </span>
-              </div>
+          {/* MAP (LEFT) & CONNECTIVITY TEXT (RIGHT) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-6">
+              <LazyNorthBengaluruMap />
             </div>
 
-            <LazyNorthBengaluruMap />
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {locationCategories.map((cat, idx) => {
+                const Icon = cat.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-2xl border border-stone-200/90 bg-[#FAF7F2] p-5"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0b1322] text-[#e6c884] mb-3">
+                      <Icon size={18} />
+                    </div>
+                    <h3 className="uts-serif text-xl font-semibold text-[#0b1322]">
+                      {cat.title}
+                    </h3>
+                    <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm text-stone-700">
+                      {cat.items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#9b7631] shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="mt-8 text-center">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Nellukunte+Bisuvanahalli+Doddaballapur+Karnataka"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0b1322] hover:bg-[#17253d] px-7 py-3.5 text-xs sm:text-sm font-bold text-[#e6c884] shadow transition"
-            >
-              <MapPin size={15} />
-              <span>Explore Project Location</span>
-              <ExternalLink size={13} />
-            </a>
-          </div>
+
         </div>
       </section>
 
-      {/* ================= 12. ABOUT SSD HOUSING & VINRA PROMOTION ================= */}
+      {/* ================= 12. VINRA PROMOTION CARD (CENTERED) ================= */}
       <section
         id="developer"
         className="bg-[#FAF7F2] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-stone-200/80 scroll-mt-16"
       >
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 rounded-3xl border border-stone-200 bg-white p-7 sm:p-10">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-100 pb-6">
-              <div>
-                <p className="text-xs font-semibold tracking-[3px] uppercase text-[#9b7631]">
-                  12 / The Developer
-                </p>
-                <h2 className="mt-1.5 uts-serif text-4xl sm:text-5xl font-semibold text-[#0b1322]">
-                  Built on Experience.
-                </h2>
-                <p className="text-sm text-stone-500 mt-1">
-                  SSD Housing • Bengaluru
-                </p>
-              </div>
-              <div className="rounded-xl border border-stone-200 bg-white p-3">
-                <Image
-                  src="/under-the-stars/ssd-logo.webp"
-                  alt="SSD Housing Official Logo"
-                  width={135}
-                  height={54}
-                  loading="lazy"
-                  className="h-10 w-auto object-contain"
-                />
-              </div>
-            </div>
-
-            <p className="mt-6 text-base text-stone-700 leading-relaxed">
-              Founded by <strong>Mr. V. Purushotham</strong> in the early 1990s,{" "}
-              <strong>SSD Housing</strong> has developed residential and
-              commercial properties in Bengaluru, with a portfolio spanning
-              independent homes, apartments, commercial buildings and plotted
-              developments.
-            </p>
-
-            {/* LARGE TYPOGRAPHY STATS */}
-            <div className="mt-8 grid grid-cols-3 gap-4 border-y border-stone-200 py-6">
-              <div>
-                <p className="uts-serif text-3xl sm:text-4xl font-semibold text-[#0b1322]">
-                  30+
-                </p>
-                <p className="mt-1 text-xs text-stone-600 font-medium">
-                  Years of Experience
-                </p>
-              </div>
-              <div>
-                <p className="uts-serif text-3xl sm:text-4xl font-semibold text-[#0b1322]">
-                  60+
-                </p>
-                <p className="mt-1 text-xs text-stone-600 font-medium">
-                  Projects Delivered
-                </p>
-              </div>
-              <div>
-                <p className="uts-serif text-3xl sm:text-4xl font-semibold text-[#0b1322]">
-                  500,000+
-                </p>
-                <p className="mt-1 text-xs text-stone-600 font-medium">
-                  Sq. Ft. Delivered
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-7">
-              <p className="text-[11px] font-semibold tracking-[2px] uppercase text-[#9b7631] mb-3">
-                Selected Completed Projects
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {completedProjects.map((p) => (
-                  <div
-                    key={p.name}
-                    className="flex items-center justify-between rounded-xl bg-[#FAF7F2] px-4 py-2.5 text-sm border border-stone-200/70"
-                  >
-                    <span className="font-semibold text-[#0b1322]">{p.name}</span>
-                    <span className="text-xs text-stone-500">{p.type}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
-              <span>Developer: SSD Housing, Bengaluru</span>
-              <a
-                href="https://www.ssdhousing.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#0b1322] hover:underline"
-              >
-                ssdhousing.in <ExternalLink size={12} />
-              </a>
-            </div>
-          </div>
-
+        <div className="mx-auto max-w-2xl">
           {/* PROMOTED BY VINRA ESTATES CARD */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#0b1322] p-7 sm:p-10 text-white shadow-xl border border-white/10">
+          <div className="rounded-3xl bg-[#0b1322] p-7 sm:p-10 text-white shadow-xl border border-white/10">
             <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
               <div>
                 <p className="text-[11px] font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
@@ -389,18 +249,7 @@ export default function DeveloperLocationAndContact() {
               guidance, and arranged site visits at Nellukunte.
             </p>
 
-            <div className="mt-6 rounded-2xl bg-white/5 border border-white/10 p-5">
-              <p className="text-[10px] font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
-                Vinra Estates Real Estate Helpline
-              </p>
-              <a
-                href="tel:+916366699888"
-                className="mt-1.5 inline-flex items-center gap-2.5 uts-serif text-3xl font-semibold text-white hover:text-[#e6c884] transition"
-              >
-                <Phone size={20} className="text-[#c9a65b]" />
-                <span>6366699888</span>
-              </a>
-            </div>
+
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <a
@@ -574,11 +423,7 @@ export default function DeveloperLocationAndContact() {
                     Location
                   </a>
                 </li>
-                <li>
-                  <a href="#developer" className="hover:text-white transition">
-                    Developer (SSD Housing)
-                  </a>
-                </li>
+
                 <li>
                   <a href="#faq" className="hover:text-white transition">
                     FAQ
@@ -595,7 +440,7 @@ export default function DeveloperLocationAndContact() {
             {/* VINRA LINKS & ENQUIRIES */}
             <div className="md:col-span-4 space-y-4">
               <p className="text-xs font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
-                Real Estate Enquiries
+                Contact Us
               </p>
               <a
                 href="tel:+916366699888"
@@ -606,20 +451,7 @@ export default function DeveloperLocationAndContact() {
               </a>
 
               <div className="pt-2 space-y-2 text-xs text-slate-300">
-                <p>
-                  Vinra Estates Portfolio:{" "}
-                  <Link href="/" className="underline hover:text-white">
-                    Home
-                  </Link>{" "}
-                  •{" "}
-                  <Link href="/projects" className="underline hover:text-white">
-                    Projects
-                  </Link>{" "}
-                  •{" "}
-                  <Link href="/emicalculator" className="underline hover:text-white">
-                    EMI Calculator
-                  </Link>
-                </p>
+
                 <div className="flex gap-4 pt-1">
                   <button
                     type="button"
@@ -683,53 +515,15 @@ export default function DeveloperLocationAndContact() {
       </div>
 
       {/* MOBILE STICKY ENQUIRY CTA */}
-      <div className="fixed inset-x-0 bottom-2 z-50 px-4 pb-2 md:hidden pointer-events-none">
-        {/* <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-2 rounded-full bg-[#0b1322] border border-[#c9a65b]/50 p-1.5 shadow-2xl"> */}
-        {/* <a
-            href="tel:+916366699888"
-            className="flex items-center justify-center gap-1.5 rounded-full bg-white/10 px-4 py-2.5 text-xs font-semibold text-white"
-          >
-            <Phone size={14} className="text-[#c9a65b]" />
-            <span>Call</span>
-          </a> */}
+      <div className="fixed inset-x-0 bottom-3 z-50 px-4 md:hidden pointer-events-none flex justify-center">
         <button
           type="button"
           onClick={() => setFloatingEnquiryOpen(true)}
-          className="flex-1 rounded-full bg-gradient-to-r from-[#b98c3a] to-[#d7b56d] py-2.5 text-xs font-bold text-[#091220] cursor-pointer"
+          className="pointer-events-auto w-full max-w-xs rounded-full bg-gradient-to-r from-[#b98c3a] to-[#d7b56d] py-2.5 text-xs font-bold text-[#091220] shadow-xl cursor-pointer"
         >
           GET PROJECT DETAILS
         </button>
-        {/* </div> */}
       </div>
-
-      {/* BROCHURE LOCATION DIAGRAM LIGHTBOX */}
-      {mapLightbox && (
-        <div
-          onClick={() => setMapLightbox(false)}
-          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
-        >
-          <button
-            type="button"
-            onClick={() => setMapLightbox(false)}
-            aria-label="Close location map"
-            className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0b1322] shadow-xl cursor-pointer"
-          >
-            <X size={20} />
-          </button>
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative h-[80vh] w-full max-w-5xl rounded-2xl bg-white p-3"
-          >
-            <Image
-              src="/under-the-stars/location-diagram.webp"
-              alt="Under The Stars North Bengaluru Brochure Location Diagram"
-              fill
-              sizes="100vw"
-              className="object-contain p-2"
-            />
-          </div>
-        </div>
-      )}
 
       {/* PRIVACY / TERMS MODAL FOR FOOTER LINKS */}
       {policyModal && (
@@ -754,7 +548,7 @@ export default function DeveloperLocationAndContact() {
             <p className="mt-3 text-sm text-stone-600 leading-relaxed">
               {policyModal === "privacy"
                 ? "Contact details submitted through this page are received by Vinra Estates solely to provide official Under The Stars project information, floor plans, pricing updates, and scheduled site visit coordination. Your information is never sold to third-party brokers."
-                : "Project layouts, renders, architectural dimensions, and specifications shown on this page are compiled from the official Under The Stars brochure by SSD Housing (Promoted by Vinra Estates). Final specifications, dimensions, and allotment terms are governed strictly by executed sale agreements and official developer records."}
+                : "Project layouts, renders, architectural dimensions, and specifications shown on this page are compiled from the official Under The Stars brochure by SSD Housing, Promoted by Vinra Estates. Final specifications, dimensions, and allotment terms are governed strictly by executed sale agreements and official developer records."}
             </p>
           </div>
         </div>
