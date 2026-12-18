@@ -1,5 +1,3 @@
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import UnderTheStars from "@/components/UnderTheStars";
 
@@ -61,12 +59,13 @@ export const metadata = {
     images: ["https://www.vinraestates.com/under-the-stars/hero-entrance.webp"],
   },
   robots: {
-    index: false,
-    follow: false,
-    nocache: true,
+    index: true,
+    follow: true,
     googleBot: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -193,27 +192,7 @@ const jsonLdFaq = {
   ],
 };
 
-export default async function UnderTheStarsPage() {
-  const headerList = await headers();
-  const rawHost = (
-    headerList.get("x-forwarded-host") ||
-    headerList.get("host") ||
-    ""
-  ).toLowerCase();
-  const hostname = rawHost.startsWith("[")
-    ? rawHost.slice(0, rawHost.indexOf("]") + 1)
-    : rawHost.split(":")[0];
-  const isLocalHost =
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "[::1]" ||
-    hostname === "::1";
-
-  // Keep Under The Stars local-only until ready for live launch
-  if (process.env.VERCEL || !isLocalHost) {
-    notFound();
-  }
-
+export default function UnderTheStarsPage() {
   return (
     <div
       className={`${cormorant.variable} ${plusJakarta.variable} uts-theme`}
