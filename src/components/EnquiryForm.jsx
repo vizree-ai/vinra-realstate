@@ -14,6 +14,7 @@ export default function EnquiryForm({
   buttonText,
   tableName = "kbr-enquiries",
   defaultBhk = "",
+  property = null,
 }) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -28,21 +29,62 @@ export default function EnquiryForm({
   const submittedRef = useRef(false);
   const lastSubmissionKeyRef = useRef("");
 
-  const isBmr = tableName === "bmr_enquiries";
-  const isKbr = tableName === "kbr-enquiries" || tableName === "kbr_enquiries";
+  const propertyTitle = property?.title?.trim() || "";
+  const normalizedTitle = propertyTitle.toLowerCase();
+  const normalizedCategory = property?.category?.toLowerCase().trim() || "";
+  const propertyStatus = String(
+    property?.status || property?.statas || property?.property_status || ""
+  )
+    .toLowerCase()
+    .trim();
+  const isSoldOut = propertyStatus.includes("sold");
+
+  const isBmrProperty =
+    normalizedTitle.includes("bmr") || normalizedTitle.includes("velverde");
+  const isKbrProperty = normalizedTitle.includes("kbr");
+  const isPlotProperty =
+    isBmrProperty || normalizedCategory === "plots" || normalizedCategory === "plot";
+
+  const effectiveTableName = property
+    ? isBmrProperty
+      ? "bmr_enquiries"
+      : "kbr-enquiries"
+    : tableName;
+
+  const isBmr = effectiveTableName === "bmr_enquiries";
+  const isKbr = effectiveTableName === "kbr-enquiries" || effectiveTableName === "kbr_enquiries";
+  const isKbrLead = property ? isKbrProperty : isKbr;
+  const isPlots = property ? isPlotProperty : isBmr;
+
+  const propertyConfigLabel = property?.bhk
+    ? `${property.bhk}${property.area ? ` (${property.area} Sq.ft.)` : ""}`
+    : "";
 
   useEffect(() => {
+    if (open) {
+      submittedRef.current = false;
+      submittingRef.current = false;
+      setIsSuccess(false);
+      setLoading(false);
+    }
+
     if (defaultBhk) {
       setBhk(defaultBhk);
+    } else if (property) {
+      if (!isPlotProperty && !isKbrProperty && propertyConfigLabel) {
+        setBhk(propertyConfigLabel);
+      } else {
+        setBhk("");
+      }
     }
-  }, [defaultBhk, open]);
+  }, [defaultBhk, open, property, isPlotProperty, isKbrProperty, propertyConfigLabel]);
 
   // Prefetch thank-you page for instant routing on submit
   useEffect(() => {
-    if (isKbr) {
+    if (isKbrLead) {
       router.prefetch("/kbr-prime/thank-you");
     }
-  }, [isKbr, router]);
+  }, [isKbrLead, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -53,11 +95,11 @@ export default function EnquiryForm({
     }
 
     const cleanPhone = phone.trim();
-    const submissionKey = `${cleanPhone}_${tableName}`;
+    const submissionKey = `${cleanPhone}_${effectiveTableName}_${property?.id || propertyTitle || "general"}`;
 
-    // Session duplicate guard: block repeated submission of same phone
+    // Session duplicate guard: block repeated submission of same phone for the same property
     if (lastSubmissionKeyRef.current === submissionKey) {
-      if (isKbr) {
+      if (isKbrLead) {
         router.push("/kbr-prime/thank-you");
       }
       return;
@@ -70,9 +112,16 @@ export default function EnquiryForm({
     if (name.trim()) payload.name = name.trim();
     if (cleanPhone) payload.phone = cleanPhone;
 
-    if (bhk) {
-      if (isBmr) payload.dimensions = bhk;
-      else payload.bhk = bhk;
+    if (isBmr) {
+      if (bhk) payload.dimensions = bhk;
+    } else if (property && !isKbrLead) {
+      const metaParts = [
+        `Project: ${propertyTitle}${property.location ? ` (${property.location})` : ""}`,
+        bhk ? `Enquiry: ${bhk}` : "",
+      ].filter(Boolean);
+      payload.bhk = metaParts.join(" | ");
+    } else if (bhk) {
+      payload.bhk = bhk;
     }
 
     if (visitDate) {
@@ -100,7 +149,7 @@ export default function EnquiryForm({
     }
 
     try {
-      const { error } = await supabase.from(tableName).insert([payload]);
+      const { error } = await supabase.from(effectiveTableName).insert([payload]);
 
       if (error) {
         throw error;
@@ -114,7 +163,11 @@ export default function EnquiryForm({
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
         window.gtag("event", "generate_lead", {
           event_category: "form",
-          event_label: "KBR Prime Lead",
+          event_label: propertyTitle
+            ? `${propertyTitle} Lead`
+            : isBmr
+            ? "BMR Velverde Lead"
+            : "KBR Prime Lead",
         });
       }
 
@@ -124,7 +177,7 @@ export default function EnquiryForm({
       setVisitDate("");
       if (setOpen) setOpen(false);
 
-      if (isKbr) {
+      if (isKbrLead) {
         // Fast instant client-side transition
         router.push("/kbr-prime/thank-you");
       } else {
@@ -398,7 +451,9 @@ export default function EnquiryForm({
   // POPUP FORM
   const popupHeading =
     heading ||
-    (isKbr
+    (propertyTitle
+      ? propertyTitle
+      : isKbrLead
       ? "Enquire for 2 & 3 BHK Homes"
       : isBmr
       ? "Enquire for Villa Plots"
@@ -406,13 +461,21 @@ export default function EnquiryForm({
 
   const popupDescription =
     description ||
-    (isKbr
+    (propertyTitle
+      ? `Get instant pricing, floor plans & availability${property?.location ? ` in ${property.location}` : ""}.`
+      : isKbrLead
       ? "Get instant pricing, floor plans & brochure."
       : isBmr
       ? "Get plot layout, price sheet & site visit details."
       : "Connect with our sales expert for quick assistance.");
 
-  const brandTag = isKbr ? "Vinra KBR Prime" : isBmr ? "Vinra BMR Velverde" : "Vinra Real Estate";
+  const brandTag = property
+    ? property.category || "Vinra Real Estate"
+    : isKbrLead
+    ? "Vinra KBR Prime"
+    : isBmr
+    ? "Vinra BMR Velverde"
+    : "Vinra Real Estate";
 
   return (
     <div
@@ -443,6 +506,13 @@ export default function EnquiryForm({
           {popupDescription}
         </p>
 
+        {isSoldOut ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-6 text-center">
+            <p className="text-base font-bold uppercase tracking-wider text-red-700">
+              Sold Out
+            </p>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit} className={`space-y-3.5 ${loading ? "pointer-events-none opacity-85" : ""}`}>
             <input
               suppressHydrationWarning
@@ -479,14 +549,31 @@ export default function EnquiryForm({
                 className={`block w-full px-4 py-3 rounded-xl border border-[#d6b89f] bg-[#faf7f4] ${!bhk ? "text-gray-500" : "text-[#5b3d2e] font-medium"} outline-none focus:ring-1 focus:ring-[#5b3d2e] appearance-none cursor-pointer text-sm sm:text-base`}
                 required
               >
-                {isBmr ? (
+                {isPlots ? (
                   <>
                     <option value="" disabled hidden>
                       Select Plot Dimensions*
                     </option>
+                    {property?.area && (
+                      <option value={`${property.area} Sq.ft. Plot`}>
+                        {property.area} Sq.ft. Plot
+                      </option>
+                    )}
                     <option value="30x40 Plot">30 x 40 Villa Plot (1,200 Sq Ft)</option>
                     <option value="30x50 Plot">30 x 50 Villa Plot (1,500 Sq Ft)</option>
                     <option value="Custom Plot">Custom / Odd Size Plot</option>
+                  </>
+                ) : property && !isKbrLead ? (
+                  <>
+                    <option value="" disabled hidden>
+                      Select Enquiry Type*
+                    </option>
+                    {propertyConfigLabel && (
+                      <option value={propertyConfigLabel}>{propertyConfigLabel}</option>
+                    )}
+                    <option value="Price & Payment Details">Price &amp; Payment Details</option>
+                    <option value="Floor Plans & Brochure">Floor Plans &amp; Brochure</option>
+                    <option value="Schedule Site Visit">Schedule Site Visit</option>
                   </>
                 ) : (
                   <>
@@ -515,13 +602,16 @@ export default function EnquiryForm({
             </button>
 
             <p className="mt-2 text-center text-[11px] leading-relaxed text-[#7a5a45]">
-              {isKbr
+              {isKbrLead
                 ? "🔒 100% Privacy. Instant response with price sheet & floor plans."
                 : isBmr
                   ? "🔒 100% Privacy. Instant response with official brochure & plot layout."
-                  : "🔒 100% Privacy. Instant response from our sales team."}
+                  : propertyTitle
+                    ? `🔒 100% Privacy. Instant response with pricing & details for ${propertyTitle}.`
+                    : "🔒 100% Privacy. Instant response from our sales team."}
             </p>
           </form>
+        )}
       </div>
     </div>
   );

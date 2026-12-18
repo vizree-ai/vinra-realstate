@@ -335,7 +335,7 @@ export default function DeveloperLocationAndContact() {
       <footer className="bg-[#070d18] text-white pt-16 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            {/* PROJECT TITLE & DUAL ATTRIBUTION */}
+            {/* PROJECT TITLE & DEVELOPER ATTRIBUTION */}
             <div className="md:col-span-5 space-y-5">
               <div>
                 <p className="uts-serif text-2xl sm:text-3xl font-semibold tracking-wide text-white">
@@ -346,41 +346,45 @@ export default function DeveloperLocationAndContact() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
-                  <p className="text-[10px] font-semibold tracking-[2px] uppercase text-slate-400">
-                    A Project By
-                  </p>
-                  <p className="text-sm font-bold text-white mt-0.5 mb-2">
-                    SSD HOUSING
-                  </p>
-                  <div className="inline-block rounded-lg bg-white px-2 py-1">
+              <div className="grid grid-cols-2 gap-3.5 max-w-[400px] pt-2">
+                <div className="flex flex-col items-center justify-between text-center rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <div>
+                    <p className="text-[10px] font-semibold tracking-[2px] uppercase text-slate-400">
+                      A Project By
+                    </p>
+                    <p className="text-sm font-bold text-white mt-0.5 mb-2.5">
+                      SSD HOUSING
+                    </p>
+                  </div>
+                  <div className="w-full h-[72px] rounded-xl bg-white flex items-center justify-center px-3 py-1.5">
                     <Image
                       src="/under-the-stars/ssd-logo.webp"
                       alt="SSD Housing Logo"
-                      width={96}
-                      height={38}
+                      width={80}
+                      height={32}
                       loading="lazy"
-                      className="h-6 w-auto object-contain"
+                      className="h-5 sm:h-6 w-auto object-contain"
                     />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#c9a65b]/30 bg-white/5 p-3.5">
-                  <p className="text-[10px] font-semibold tracking-[2px] uppercase text-[#c9a65b]">
-                    Promoted By
-                  </p>
-                  <p className="text-sm font-bold text-white mt-0.5 mb-2">
-                    VINRA ESTATES
-                  </p>
-                  <div className="inline-block rounded-lg bg-white/95 px-2 py-1">
+                <div className="flex flex-col items-center justify-between text-center rounded-2xl border border-[#c9a65b]/35 bg-white/5 p-3.5">
+                  <div>
+                    <p className="text-[10px] font-semibold tracking-[2px] uppercase text-[#c9a65b]">
+                      Promoted By
+                    </p>
+                    <p className="text-sm font-bold text-white mt-0.5 mb-2.5">
+                      VINRA ESTATES
+                    </p>
+                  </div>
+                  <div className="w-full h-[72px] rounded-xl bg-white flex items-center justify-center px-2 py-1">
                     <Image
                       src="/logo.webp"
                       alt="Vinra Estates Logo"
-                      width={82}
-                      height={44}
+                      width={180}
+                      height={96}
                       loading="lazy"
-                      className="h-6 w-auto object-contain"
+                      className="h-14 sm:h-16 w-auto object-contain"
                     />
                   </div>
                 </div>
@@ -439,19 +443,18 @@ export default function DeveloperLocationAndContact() {
 
             {/* VINRA LINKS & ENQUIRIES */}
             <div className="md:col-span-4 space-y-4">
-              <p className="text-xs font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
-                Contact Us
-              </p>
-              <a
-                href="tel:+916366699888"
-                className="inline-flex items-center gap-2 uts-serif text-3xl font-semibold text-white hover:text-[#e6c884] transition"
-              >
-                <Phone size={18} className="text-[#c9a65b]" />
-                <span>6366699888</span>
-              </a>
+                <p className="text-xs font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
+                  Contact Us
+                </p>
+                <a
+                  href="tel:+916366699888"
+                  className="inline-flex items-center gap-2 uts-serif text-3xl font-semibold text-white hover:text-[#e6c884] transition"
+                >
+                  <Phone size={18} className="text-[#c9a65b]" />
+                  <span>6366699888</span>
+                </a>
 
               <div className="pt-2 space-y-2 text-xs text-slate-300">
-
                 <div className="flex gap-4 pt-1">
                   <button
                     type="button"

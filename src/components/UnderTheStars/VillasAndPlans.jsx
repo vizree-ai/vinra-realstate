@@ -55,6 +55,7 @@ const FEATURED_GALLERY = ARCHITECTURE_GALLERY.slice(0, 5).map((item) => ({
 
 export default function VillasAndPlans() {
   const [galleryLightboxIdx, setGalleryLightboxIdx] = useState(null);
+  const [plansUnlocked, setPlansUnlocked] = useState(false);
 
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedConfig, setSelectedConfig] = useState("");
@@ -98,23 +99,38 @@ export default function VillasAndPlans() {
 
           {/* 2 REPRESENTATIVE FLOOR PLAN CARDS */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
-            {CURATED_FLOOR_PLANS.map((plan) => (
+            {CURATED_FLOOR_PLANS.map((plan) => {
+              const isBlurred = plan.id === "site-28" && !plansUnlocked;
+              return (
               <article
                 key={plan.id}
                 className="rounded-2xl bg-[#101c30] border border-white/10 overflow-hidden flex flex-col justify-between hover:border-[#c9a65b]/50 transition"
               >
                 <div>
                   {/* ACTUAL BROCHURE FLOOR PLAN THUMBNAIL */}
-                  <div className="relative aspect-[16/10] w-full bg-[#FAF7F2] overflow-hidden">
+                  <div
+                    onClick={() =>
+                      isBlurred &&
+                      openEnquiry(
+                        `${plan.tier} — ${plan.title} (${plan.plotSize}, ${plan.totalArea})`,
+                        "Floor Plans"
+                      )
+                    }
+                    className={`relative aspect-[16/10] w-full bg-[#FAF7F2] overflow-hidden ${
+                      isBlurred ? "cursor-pointer" : ""
+                    }`}
+                  >
                     <Image
                       src={plan.img}
                       alt={`Under The Stars ${plan.tier} (${plan.title}) 4 BHK Villa Floor Plan (${plan.plotSize}, ${plan.totalArea})`}
                       fill
                       loading="lazy"
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-contain p-3"
+                      className={`object-contain p-3 transition-all duration-500 ${
+                        isBlurred ? "blur-[6px] scale-[1.02]" : "blur-0 scale-100"
+                      }`}
                     />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#0b1322]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[1.5px] text-[#e6c884] shadow">
+                    <span className="absolute top-3 left-3 z-10 rounded-full bg-[#0b1322]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[1.5px] text-[#e6c884] shadow">
                       {plan.tier}
                     </span>
                   </div>
@@ -161,7 +177,8 @@ export default function VillasAndPlans() {
                   </button>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* CLEAN CTA BANNER TO UNLOCK REMAINING VILLA PLANS */}
@@ -403,6 +420,7 @@ export default function VillasAndPlans() {
         buttonText="GET PROJECT DETAILS"
         defaultConfig={selectedConfig}
         defaultEnquiryType={enquiryType}
+        onSuccess={() => setPlansUnlocked(true)}
       />
     </>
   );
