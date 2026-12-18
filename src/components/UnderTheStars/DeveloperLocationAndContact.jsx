@@ -443,16 +443,16 @@ export default function DeveloperLocationAndContact() {
 
             {/* VINRA LINKS & ENQUIRIES */}
             <div className="md:col-span-4 space-y-4">
-                <p className="text-xs font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
-                  Contact Us
-                </p>
-                <a
-                  href="tel:+916366699888"
-                  className="inline-flex items-center gap-2 uts-serif text-3xl font-semibold text-white hover:text-[#e6c884] transition"
-                >
-                  <Phone size={18} className="text-[#c9a65b]" />
-                  <span>6366699888</span>
-                </a>
+              <p className="text-xs font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
+                Contact Us
+              </p>
+              <a
+                href="tel:+916366699888"
+                className="inline-flex items-center gap-2 uts-serif text-3xl font-semibold text-white hover:text-[#e6c884] transition"
+              >
+                <Phone size={18} className="text-[#c9a65b]" />
+                <span>6366699888</span>
+              </a>
 
               <div className="pt-2 space-y-2 text-xs text-slate-300">
                 <div className="flex gap-4 pt-1">

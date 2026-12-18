@@ -315,13 +315,7 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              <div className="flex flex-col items-center text-center py-0.5 pl-1.5 sm:pl-4">
-                <Layers size={16} strokeWidth={1.75} className="text-[#5B432C] mb-1 sm:mb-1.5" />
-                <span className="text-[10px] sm:text-xs font-semibold text-[#2B221B] leading-tight sm:leading-snug">
-                  20-Acre <br className="sm:hidden" />
-                  Development
-                </span>
-              </div>
+
             </div>
 
             {/* TWO SIDE-BY-SIDE BUTTONS (BOOK A SITE VISIT + NELLUKUNTE LOCATION) */}
