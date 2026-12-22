@@ -56,7 +56,7 @@ const locationCategories = [
 const faqs = [
   {
     q: "Where is Under The Stars located?",
-    a: "Under The Stars is located at Nellukunte, Bisuvanahalli, Doddaballapur in North Bengaluru, situated just off State Highway SH-09 near Rajanukunte Railway Station, Marasandra Junction, Presidency University, and D-Mart.",
+    a: "Under The Stars is located at Rajankunte, Bangalore, situated just off State Highway SH-09 near Rajanukunte Railway Station, Marasandra Junction, Presidency University, and D-Mart.",
   },
   {
     q: "Who is the developer of Under The Stars?",
@@ -64,11 +64,11 @@ const faqs = [
   },
   {
     q: "What configurations are available?",
-    a: "Under The Stars offers 4 BHK private boutique villas across Ground, First, and Second levels with individual terrace areas. Across Phase I (68 Villas), configurations vary by villa dimensions, spanning from 1,871 Sq.Ft. up to 4,736 Sq.Ft.",
+    a: "Under The Stars offers 4 BHK private boutique villas across Ground, First, and Second levels with individual terrace areas. Across 67 Villas, configurations vary by villa dimensions, spanning from 1,871 Sq.Ft. up to 4,736 Sq.Ft.",
   },
   {
     q: "What is the size of the development?",
-    a: "Phase I of Under The Stars spans 6 acres with 55% open space and forms part of a larger 20-acre master development described across Phases I in the project brochure.",
+    a: "Under The Stars spans 6 acres with 55% open space and forms part of a larger 20-acre master development.",
   },
   {
     q: "What amenities are available?",
@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: "How can I get the latest pricing?",
-    a: "Pricing varies by dimensions, and phase. Request a private price sheet on this page or call Vinra Estates at 6366699888 for verified current pricing and unit availability.",
+    a: "Pricing varies by villa dimensions and configuration. Request a private price sheet on this page or call Vinra Estates at 6366699888 for verified current pricing and unit availability.",
   },
   {
     q: "Can I request a villa floor plan?",
@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: "How can I schedule a site visit?",
-    a: "You can schedule a guided private tour of Under The Stars at Nellukunte by choosing Site Visit on this page, calling Vinra Estates at 6366699888, or reaching out via WhatsApp.",
+    a: "You can schedule a guided private tour of Under The Stars at Rajankunte, Bangalore by choosing Site Visit on this page, calling Vinra Estates at 6366699888, or reaching out via WhatsApp.",
   },
 ];
 
@@ -114,21 +114,21 @@ function LazyNorthBengaluruMap() {
     >
       {shouldLoad ? (
         <iframe
-          src="https://www.google.com/maps?q=Nellukunte,+Bisuvanahalli,+Doddaballapur,+Karnataka&output=embed"
+          src="https://www.google.com/maps?q=Rajanukunte,+Bangalore,+Karnataka&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Under The Stars Location — Nellukunte, Bisuvanahalli, Doddaballapur, North Bengaluru"
+          title="Under The Stars Location — Rajankunte, Bangalore"
         />
       ) : (
         <div className="p-6 text-center text-white">
           <MapPin className="mx-auto mb-3 h-9 w-9 text-[#c9a65b]" />
           <p className="uts-serif text-2xl font-semibold">Under The Stars</p>
           <p className="mt-1 text-xs text-slate-300">
-            Nellukunte, Bisuvanahalli, Doddaballapur, North Bengaluru
+            Rajankunte, Bangalore
           </p>
           <button
             type="button"
@@ -161,11 +161,11 @@ export default function DeveloperLocationAndContact() {
               02 / Location &amp; Connectivity
             </p>
             <h2 className="mt-2 uts-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#0b1322]">
-              A Well-Connected Address in North Bengaluru.
+              A Well-Connected Address in Rajankunte, Bangalore.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed">
               Situated at{" "}
-              <strong>Nellukunte, Bisuvanahalli, Doddaballapur, North Bengaluru</strong>
+              <strong>Rajankunte, Bangalore</strong>
               , just off State Highway SH-09—surrounded by established universities,
               hospitals, railway connectivity, and daily conveniences listed in the
               official brochure.
@@ -245,8 +245,8 @@ export default function DeveloperLocationAndContact() {
             <p className="mt-5 text-sm text-slate-300 leading-relaxed">
               <strong>Vinra Estates</strong> is the official promoter for{" "}
               <strong>Under The Stars</strong>. Connect with our advisory desk for
-              verified project information, Phase I villa floor plans, pricing
-              guidance, and arranged site visits at Nellukunte.
+              verified project information, villa floor plans, pricing
+              guidance, and arranged site visits at Rajankunte, Bangalore.
             </p>
 
 
@@ -342,7 +342,7 @@ export default function DeveloperLocationAndContact() {
                   UNDER THE STARS
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-[#c9a65b]">
-                  Premium Villa Living | Nellukunte, North Bengaluru
+                  Premium Villa Living | Rajankunte, Bangalore
                 </p>
               </div>
 

@@ -41,8 +41,8 @@ const GALLERY_SUBHEADINGS = {
     "Exterior Architecture • Contemporary 4 BHK G+2 elevation with terraces",
   "Boutique Villa Streetscape":
     "Exterior Architecture • Landscaped residential avenue view",
-  "Aerial View of Phase I Enclave":
-    "Exterior Architecture • 6-acre Phase I enclave with 55% open space",
+  "Aerial View of Villa Enclave":
+    "Exterior Architecture • 6-acre villa enclave with 55% open space",
   "Home-Bar Concept":
     "Villa Interiors • Private hosting & entertainment lounge concept",
 };
@@ -93,7 +93,7 @@ export default function VillasAndPlans() {
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
               Preview 2 representative 4 BHK G+2 villa typologies spanning Ground,
               First, and Second levels with private terraces, or download the
-              complete 68-villa architectural dossier.
+              complete 67-villa architectural dossier.
             </p>
           </div>
 
@@ -193,7 +193,7 @@ export default function VillasAndPlans() {
               Unlock all Custom Villa Floor Plans
             </h3>
             <p className="mt-2.5 mx-auto max-w-2xl text-sm text-slate-300 leading-relaxed">
-              Shown above are 2 signature layouts—our complete Phase I enclave
+              Shown above are 2 signature layouts—our complete villa enclave
               features bespoke corner, east/west-facing, and garden-front layouts.
               Request your personal CAD dossier to inspect and download every villa plan.
             </p>
@@ -202,10 +202,10 @@ export default function VillasAndPlans() {
                 type="button"
                 onClick={() =>
                   openEnquiry(
-                    "68 Villa Floor Plans",
+                    "67 Villa Floor Plans",
                     "Floor Plans",
-                    "Download 68 Villa Floor Plans",
-                    "Tell us where to send your curated folio of 68 bespoke CAD villa floor plans & official brochure."
+                    "Download 67 Villa Floor Plans",
+                    "Tell us where to send your curated folio of 67 bespoke CAD villa floor plans & official brochure."
                   )
                 }
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c9a65b] hover:bg-[#d8b872] px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[1.5px] text-[#091220] shadow-lg transition cursor-pointer"

@@ -34,7 +34,7 @@ export default function HeroSection() {
   const [modalState, setModalState] = useState({
     heading: "Book a Site Visit",
     description:
-      "Schedule a guided visit to Under The Stars at Nellukunte with a Vinra Estates advisor.",
+      "Schedule a guided visit to Under The Stars at Rajankunte, Bangalore with a Vinra Estates advisor.",
     buttonText: "GET PROJECT DETAILS",
     enquiryType: "Site Visit",
   });
@@ -111,7 +111,7 @@ export default function HeroSection() {
                   Under The Stars
                 </p>
                 <p className="text-[10px] font-semibold tracking-[1.4px] uppercase text-[#7A6B5D]">
-                  4 BHK Villas • North Bengaluru
+                  4 BHK Villas • Rajankunte, Bangalore
                 </p>
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function HeroSection() {
                 Under The Stars
               </p>
               <p className="text-[11px] font-medium text-[#7A6B5D]">
-                4 BHK Private Villas • Nellukunte, North Bengaluru
+                4 BHK Private Villas • Rajankunte, Bangalore
               </p>
             </div>
             <nav
@@ -220,7 +220,7 @@ export default function HeroSection() {
           {/* Mobile Portrait Background (Uploaded Mobile Image 1) */}
           <Image
             src="/under-the-stars/hero-daylight-mobile-bg.webp"
-            alt="Under The Stars by SSD Housing Sunlit Entrance Mobile View in Nellukunte, North Bengaluru"
+            alt="Under The Stars by SSD Housing Sunlit Entrance Mobile View in Rajankunte, Bangalore"
             fill
             priority
             sizes="100vw"
@@ -230,7 +230,7 @@ export default function HeroSection() {
           {/* Desktop Background */}
           <Image
             src="/under-the-stars/ssd.png"
-            alt="Under The Stars by SSD Housing Sunlit Grand Entrance in Nellukunte, North Bengaluru"
+            alt="Under The Stars by SSD Housing Sunlit Grand Entrance in Rajankunte, Bangalore"
             fill
             priority
             sizes="100vw"
@@ -275,7 +275,7 @@ export default function HeroSection() {
             {/* HEADLINE */}
             <h1 className="mt-2 sm:mt-2.5 uts-serif text-[30px] sm:text-4xl lg:text-[48px] xl:text-[54px] font-semibold leading-[1.06] tracking-tight text-[#2B221B]">
               Premium 4 BHK Villas <br />
-              in North Bengaluru
+              in Rajankunte, Bangalore
             </h1>
 
             <p className="sr-only">
@@ -285,12 +285,12 @@ export default function HeroSection() {
 
             {/* SUBTITLE */}
             <p className="mt-2.5 sm:mt-3 max-w-lg text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-snug sm:leading-relaxed">
-              Boutique villa community at Nellukunte, designed for space,
+              Boutique villa community at Rajankunte, Bangalore, designed for space,
               privacy and a better family life.
             </p>
 
-            {/* 4-COLUMN ICON HIGHLIGHTS ROW */}
-            <div className="mt-4 sm:mt-6 grid grid-cols-4 divide-x divide-[#D8CEC0]/80 max-w-xl">
+            {/* 3-COLUMN ICON HIGHLIGHTS ROW */}
+            <div className="mt-4 sm:mt-6 grid grid-cols-3 divide-x divide-[#D8CEC0]/80 max-w-md">
               <div className="flex flex-col items-center text-center py-0.5 pr-1.5 sm:pr-4">
                 <Home size={16} strokeWidth={1.75} className="text-[#5B432C] mb-1 sm:mb-1.5" />
                 <span className="text-[10px] sm:text-xs font-semibold text-[#2B221B] leading-tight sm:leading-snug">
@@ -302,30 +302,27 @@ export default function HeroSection() {
               <div className="flex flex-col items-center text-center py-0.5 px-1.5 sm:px-4">
                 <Leaf size={16} strokeWidth={1.75} className="text-[#5B432C] mb-1 sm:mb-1.5" />
                 <span className="text-[10px] sm:text-xs font-semibold text-[#2B221B] leading-tight sm:leading-snug">
-                  6 Acres <br />
-                  (Phase I)
+                  6 Acres
                 </span>
               </div>
 
-              <div className="flex flex-col items-center text-center py-0.5 px-1.5 sm:px-4">
+              <div className="flex flex-col items-center text-center py-0.5 pl-1.5 sm:pl-4">
                 <Trees size={16} strokeWidth={1.75} className="text-[#5B432C] mb-1 sm:mb-1.5" />
                 <span className="text-[10px] sm:text-xs font-semibold text-[#2B221B] leading-tight sm:leading-snug">
                   55% Open <br />
                   Space
                 </span>
               </div>
-
-
             </div>
 
-            {/* TWO SIDE-BY-SIDE BUTTONS (BOOK A SITE VISIT + NELLUKUNTE LOCATION) */}
+            {/* TWO SIDE-BY-SIDE BUTTONS (BOOK A SITE VISIT + RAJANKUNTE LOCATION) */}
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
               <button
                 type="button"
                 onClick={() =>
                   openEnquiryModal(
                     "Book a Site Visit",
-                    "Schedule a guided visit to Under The Stars at Nellukunte with a Vinra Estates advisor.",
+                    "Schedule a guided visit to Under The Stars at Rajankunte, Bangalore with a Vinra Estates advisor.",
                     "Site Visit"
                   )
                 }
@@ -341,7 +338,7 @@ export default function HeroSection() {
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/85 hover:bg-white backdrop-blur-sm border border-[#7A624B]/55 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[#2B221B] shadow-sm transition whitespace-nowrap"
               >
                 <MapPin size={14} className="text-[#5B432C] shrink-0" />
-                <span>Nellukunte, North Bengaluru</span>
+                <span>Rajankunte, Bangalore</span>
               </a>
             </div>
           </motion.div>

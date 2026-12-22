@@ -20,16 +20,16 @@ const PAGE_URL = "https://www.vinraestates.com/under-the-stars";
 export const metadata = {
   title: "Under The Stars Villas in North Bangalore | SSD Housing | Vinra Estates",
   description:
-    "Explore Under The Stars by SSD Housing at Nellukunte, North Bengaluru. Discover premium 4 BHK villa living, lifestyle amenities, floor plans and project details with Vinra Estates.",
+    "Explore Under The Stars by SSD Housing at Rajankunte, Bangalore. Discover premium 4 BHK villa living, lifestyle amenities, floor plans and project details with Vinra Estates.",
   keywords: [
     "Under The Stars Villas",
     "Under The Stars SSD Housing",
     "SSD Housing Villas Bangalore",
     "4 BHK Villas in North Bangalore",
-    "Villas in Nellukunte",
-    "Villas in Bisuvanahalli",
+    "Villas in Rajankunte",
+    "Villas in Rajankunte Bangalore",
     "Premium Villas in North Bengaluru",
-    "Villa Projects in Doddaballapur",
+    "4 BHK Villas in Rajankunte",
   ],
   alternates: {
     canonical: PAGE_URL,
@@ -37,7 +37,7 @@ export const metadata = {
   openGraph: {
     title: "Under The Stars Villas in North Bangalore | SSD Housing | Vinra Estates",
     description:
-      "Explore Under The Stars by SSD Housing at Nellukunte, North Bengaluru. Discover premium 4 BHK villa living, lifestyle amenities, floor plans and project details with Vinra Estates.",
+      "Explore Under The Stars by SSD Housing at Rajankunte, Bangalore. Discover premium 4 BHK villa living, lifestyle amenities, floor plans and project details with Vinra Estates.",
     url: PAGE_URL,
     siteName: "Vinra Estates",
     locale: "en_IN",
@@ -55,7 +55,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Under The Stars Villas in North Bangalore | SSD Housing | Vinra Estates",
     description:
-      "4 BHK boutique villa community at Nellukunte, North Bengaluru by SSD Housing, promoted by Vinra Estates.",
+      "4 BHK boutique villa community at Rajankunte, Bangalore by SSD Housing, promoted by Vinra Estates.",
     images: ["https://www.vinraestates.com/under-the-stars/hero-entrance.webp"],
   },
   robots: {
@@ -94,7 +94,7 @@ const jsonLdListing = {
   "@type": "RealEstateListing",
   name: "Under The Stars — Premium Villas by SSD Housing",
   description:
-    "4 BHK villa community at Nellukunte, Bisuvanahalli, North Bengaluru. Phase I spans 6 acres with 55% open space within a 20-acre master plan developed by SSD Housing and promoted by Vinra Estates.",
+    "4 BHK villa community at Rajankunte, Bangalore spanning 6 acres with 55% open space, developed by SSD Housing and promoted by Vinra Estates.",
   url: PAGE_URL,
   image: "https://www.vinraestates.com/under-the-stars/hero-entrance.webp",
   provider: {
@@ -110,11 +110,11 @@ const jsonLdListing = {
   },
   location: {
     "@type": "Place",
-    name: "Under The Stars, Nellukunte",
+    name: "Under The Stars, Rajankunte",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Nellukunte, Bisuvanahalli, off State Highway SH-09",
-      addressLocality: "Doddaballapur, North Bengaluru",
+      streetAddress: "Rajankunte, off State Highway SH-09",
+      addressLocality: "Rajankunte, Bangalore",
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },
@@ -130,7 +130,7 @@ const jsonLdFaq = {
       name: "Where is Under The Stars located?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Under The Stars is located at Nellukunte, Bisuvanahalli, Doddaballapur in North Bengaluru, situated just off State Highway SH-09 near Rajanukunte Railway Station, Marasandra Junction, Presidency University, and D-Mart.",
+        text: "Under The Stars is located at Rajankunte, Bangalore, situated just off State Highway SH-09 near Rajanukunte Railway Station, Marasandra Junction, Presidency University, and D-Mart.",
       },
     },
     {
@@ -146,7 +146,7 @@ const jsonLdFaq = {
       name: "What configurations are available?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Under The Stars offers 4 BHK private villas across Ground, First, and Second levels with terrace spaces, spanning 1,871 Sq.Ft. to 4,736 Sq.Ft. across 68 Phase I villas.",
+        text: "Under The Stars offers 4 BHK private villas across Ground, First, and Second levels with terrace spaces, spanning 1,871 Sq.Ft. to 4,736 Sq.Ft. across 67 villas.",
       },
     },
     {
@@ -154,7 +154,7 @@ const jsonLdFaq = {
       name: "What is the size of the development?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Phase I covers 6 acres with 55% open space as part of a larger 20-acre master development across Phases I, II, and III.",
+        text: "Under The Stars covers 6 acres with 55% open space as part of a larger 20-acre master development.",
       },
     },
     {
@@ -178,7 +178,7 @@ const jsonLdFaq = {
       name: "Can I request a villa floor plan?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, representative Ground, First, and Second floor plans are displayed on the page and the full 68-villa CAD dossier can be requested from Vinra Estates.",
+        text: "Yes, representative Ground, First, and Second floor plans are displayed on the page and the full 67-villa CAD dossier can be requested from Vinra Estates.",
       },
     },
     {
@@ -186,7 +186,7 @@ const jsonLdFaq = {
       name: "How can I schedule a site visit?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Book a Site Visit on this page or call Vinra Estates on +91-6366699888 to arrange a guided visit to Under The Stars at Nellukunte.",
+        text: "Book a Site Visit on this page or call Vinra Estates on +91-6366699888 to arrange a guided visit to Under The Stars at Rajankunte, Bangalore.",
       },
     },
   ],

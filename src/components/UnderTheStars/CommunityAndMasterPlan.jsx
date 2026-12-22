@@ -14,17 +14,16 @@ import {
 import UnderTheStarsEnquiry from "./UnderTheStarsEnquiry";
 
 const overviewStats = [
-  { figure: "6 ACRES", label: "Phase I Development" },
+  { figure: "6 ACRES", label: "Villa Development" },
   { figure: "4 BHK", label: "Villa Living" },
-  { figure: "55%", label: "Open Space" },
-  { figure: "20 ACRES", label: "Overall Development Across Three Phases" },
+  { figure: "55%", label: "Open Space" }
 ];
 
 const masterPlanZones = [
   {
     icon: Home,
-    code: "68 Villas",
-    title: "68 Private 4 BHK Villas",
+    code: "67 Villas",
+    title: "67 Private 4 BHK Villas",
     desc: "Organized along shaded internal avenues with twin covered parking bays, home-lift provisions, and private rooftop terraces.",
   },
   {
@@ -77,17 +76,17 @@ export default function CommunityAndMasterPlan() {
             </h2>
             <p className="mt-5 text-base sm:text-lg text-stone-700 leading-relaxed">
               Planned by <strong>SSD Housing</strong> and promoted by{" "}
-              <strong>Vinra Estates</strong>, Under The Stars is envisioned as a
+              <strong>Vinra Group</strong>, Under The Stars is envisioned as a
               low-density residential sanctuary where private four-bedroom villa
               living meets generous landscaped greens and shared neighbourhood
               spaces.
             </p>
           </div>
 
-          {/* FOUR PROMINENT EDITORIAL STATISTICS (LARGE TYPOGRAPHY, MINIMAL HAIRLINES) */}
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 border-y border-stone-300/80 divide-y lg:divide-y-0 lg:divide-x divide-stone-300/80">
+          {/* THREE PROMINENT EDITORIAL STATISTICS (LARGE TYPOGRAPHY, MINIMAL HAIRLINES) */}
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-y border-stone-300/80 divide-y sm:divide-y-0 sm:divide-x divide-stone-300/80">
             {overviewStats.map((stat, idx) => (
-              <div key={idx} className="py-8 sm:py-10 px-2 sm:px-8 first:pl-0">
+              <div key={idx} className="py-7 sm:py-10 px-2 sm:px-8 sm:first:pl-0">
                 <p className="uts-serif text-4xl sm:text-5xl xl:text-[56px] font-semibold tracking-tight text-[#0b1322]">
                   {stat.figure}
                 </p>
@@ -111,11 +110,11 @@ export default function CommunityAndMasterPlan() {
               <p className="text-base text-stone-700 leading-relaxed">
                 Under The Stars brings together spacious four-bedroom villas,
                 landscaped outdoor spaces and lifestyle amenities. Located at
-                Nellukunte, this residential community is designed around family
+                Rajankunte, Bangalore, this residential community is designed around family
                 life, offering space for shared experiences and private moments.
               </p>
               <p className="text-sm text-stone-600 leading-relaxed">
-                Phase I comprises 68 private 4 BHK villas nestled along shaded internal
+                The enclave comprises 67 private 4 BHK villas nestled along shaded internal
                 avenues, a central green park, outdoor sports courts, and a dedicated
                 community clubhouse—giving every household unhurried privacy without
                 losing the warmth of a gated neighbourhood.
@@ -126,7 +125,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-12 relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg">
                 <Image
                   src="/under-the-stars/community-aerial.webp"
-                  alt="Aerial community render of Under The Stars 4 BHK Villas at Nellukunte"
+                  alt="Aerial community render of Under The Stars 4 BHK Villas at Rajankunte, Bangalore"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
@@ -173,18 +172,17 @@ export default function CommunityAndMasterPlan() {
             </h2>
             <p className="mt-4 text-stone-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
               Every detail at <strong>Under The Stars</strong> is thoughtfully planned
-              around <strong>55% open space</strong> across <strong>6 acres (Phase I)</strong>—bringing
-              68 private 4 BHK villas, wide landscaped avenues, a central green park,
+              around <strong>55% open space</strong> across <strong>6 acres</strong>—bringing
+              67 private 4 BHK villas, wide landscaped avenues, a central green park,
               and a multi-level clubhouse together for elevated family living.
             </p>
 
             {/* TRUST TAGS */}
             <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mt-7">
               {[
-                "68 Private 4 BHK Villas",
+                "67 Private 4 BHK Villas",
                 "Central Landscaped Park",
-                "Clubhouse & Rooftop Pool",
-                "Part of 20-Acre Vision",
+                "Clubhouse & Rooftop Pool"
               ].map((tag) => (
                 <span
                   key={tag}
@@ -198,18 +196,10 @@ export default function CommunityAndMasterPlan() {
 
           {/* KBR-STYLE FULL-WIDTH MASTER PLAN CARD (BLURRED UNTIL FORM SUBMITTED) */}
           <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 px-1">
+            <div className="mb-4 px-1">
               <h3 className="uts-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-[#2B221B]">
                 Master Plan
               </h3>
-              <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm w-fit border border-stone-200/70">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <p className="text-xs sm:text-sm font-semibold text-[#2B221B] whitespace-nowrap">
-                  {masterPlanUnlocked
-                    ? "HD Master Plan Unlocked"
-                    : "Click Image to Unlock HD Layout"}
-                </p>
-              </div>
             </div>
 
             <div
@@ -232,7 +222,7 @@ export default function CommunityAndMasterPlan() {
               <div className="relative w-full h-[360px] sm:h-[460px] md:h-[600px]">
                 <Image
                   src="/under-the-stars/master-plan.webp"
-                  alt="Under The Stars Phase I Master Plan showing 68 4 BHK Villas and Clubhouse"
+                  alt="Under The Stars Master Plan showing 67 4 BHK Villas and Clubhouse"
                   fill
                   sizes="(max-width: 1024px) 100vw, 1200px"
                   className={`object-cover md:object-contain transition-all duration-700 ${masterPlanUnlocked
@@ -259,7 +249,7 @@ export default function CommunityAndMasterPlan() {
                   </h4>
 
                   <p className="mt-3 text-white/90 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl">
-                    68 private 4 BHK villas, central green park, community clubhouse,
+                    67 private 4 BHK villas, central green park, community clubhouse,
                     shaded internal avenues, and dedicated sports courts across 6
                     acres.{" "}
                     {!masterPlanUnlocked &&

@@ -41,7 +41,7 @@ export const ARCHITECTURE_GALLERY = [
   },
   {
     src: "/under-the-stars/community-aerial.webp",
-    title: "Aerial View of Phase I Enclave",
+    title: "Aerial View of Villa Enclave",
     cat: "Exterior Architecture",
   },
   {
