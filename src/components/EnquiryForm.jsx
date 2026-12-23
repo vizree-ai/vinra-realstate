@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User, Phone, Building, CalendarDays } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { sendKbrLeadToEnrichrCrm } from "@/lib/crm";
 
 export default function EnquiryForm({
   open,
@@ -149,10 +150,55 @@ export default function EnquiryForm({
     }
 
     try {
-      const { error } = await supabase.from(effectiveTableName).insert([payload]);
+      const isKbrRoute =
+        typeof window !== "undefined" &&
+        window.location.pathname.toLowerCase().includes("kbr");
+      const shouldSyncVinraPrimeCrm = property ? isKbrProperty : isKbr && isKbrRoute;
 
-      if (error) {
-        throw error;
+      const crmComment = [
+        bhk ? `Configuration: ${bhk}` : "",
+        visitDate ? `Site Visit: ${visitDate}` : "",
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      const crmSubSource =
+        heading ||
+        (variant === "visit"
+          ? "KBR Prime Site Visit"
+          : variant === "section"
+            ? "KBR Prime Page Form"
+            : "KBR Prime Popup Form");
+
+      const tasks = [supabase.from(effectiveTableName).insert([payload])];
+      if (shouldSyncVinraPrimeCrm) {
+        tasks.push(
+          sendKbrLeadToEnrichrCrm({
+            name: name.trim(),
+            mobile: cleanPhone,
+            phone: cleanPhone,
+            comment: crmComment,
+            project: "Vinra Prime",
+            source: "Website",
+            sub_source: crmSubSource,
+            async_crm: true,
+          })
+        );
+      }
+
+      const [dbResult, crmResult] = await Promise.allSettled(tasks);
+
+      if (dbResult.status === "rejected") {
+        throw dbResult.reason;
+      }
+      if (dbResult.value?.error) {
+        throw dbResult.value.error;
+      }
+      if (crmResult && (crmResult.status === "rejected" || crmResult.value?.success === false)) {
+        console.warn(
+          "Enrichr CRM sync warning for Vinra Prime:",
+          crmResult.status === "rejected" ? crmResult.reason : crmResult.value?.error
+        );
       }
 
       // Mark as permanently submitted for this action

@@ -114,14 +114,14 @@ function LazyNorthBengaluruMap() {
     >
       {shouldLoad ? (
         <iframe
-          src="https://www.google.com/maps?q=Rajanukunte,+Bangalore,+Karnataka&output=embed"
+          src="https://www.google.com/maps?q=13.2221161,77.5440367&z=17&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Under The Stars Location — Rajankunte, Bangalore"
+          title="Under The Stars: Villas by SSD — Rajankunte, Bangalore"
         />
       ) : (
         <div className="p-6 text-center text-white">

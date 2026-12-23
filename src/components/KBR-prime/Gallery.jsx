@@ -205,19 +205,7 @@ export default function Gallery() {
 
             <LazyMap />
 
-            <div className="mt-3 flex items-center justify-between text-xs text-white/75 flex-wrap gap-2">
-              <span className="font-mono bg-black/25 px-2.5 py-1 rounded">
-                Plus Code: 3R9C+C8
-              </span>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=3R9C%2BC8+Vinra+KBR+Prime,+Kolathur,+Karnataka+562114"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#d4af37] hover:underline inline-flex items-center gap-1 font-semibold"
-              >
-                Get Directions on Google Maps ↗
-              </a>
-            </div>
+
           </div>
 
           {/* PROXIMITIES */}
