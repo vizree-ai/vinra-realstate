@@ -47,7 +47,7 @@ export async function POST(request) {
       return NextResponse.json(
         {
           success: false,
-          error: "Invalid mobile number. Must be 10 digits starting with 6–9.",
+          error: "Invalid mobile number. Must be 10 digits.",
         },
         { status: 400 }
       );
