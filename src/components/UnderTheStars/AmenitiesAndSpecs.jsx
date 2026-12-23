@@ -23,7 +23,7 @@ const amenityCategories = [
     id: "clubhouse",
     label: "Clubhouse & Indoor Recreation",
     icon: Building2,
-    code: "06 / The Clubhouse",
+    code: "The Clubhouse",
     subtitle:
       "A fully equipped community clubhouse anchoring recreation and daily social connection.",
     image: "/under-the-stars/amenity-clubhouse.webp",
@@ -44,7 +44,7 @@ const amenityCategories = [
     id: "sports",
     label: "Fitness & Sports",
     icon: Trophy,
-    code: "07 / Sport & Recreation",
+    code: "Sport & Recreation",
     subtitle:
       "An outdoor sports arena bringing quick practice sessions and evening matches right inside the community.",
     image: "/under-the-stars/amenity-sports-arena.webp",
@@ -61,7 +61,7 @@ const amenityCategories = [
     id: "family",
     label: "Family & Kids",
     icon: Sparkles,
-    code: "08 / For Younger Residents",
+    code: "For Younger Residents",
     subtitle:
       "Active outdoor play areas crafted around slides, climbing adventures, and open skies.",
     image: "/under-the-stars/amenity-kids-play.webp",
@@ -78,7 +78,7 @@ const amenityCategories = [
     id: "outdoor",
     label: "Outdoor Living",
     icon: Trees,
-    code: "09–10 / Outdoors & Leisure",
+    code: "Outdoors & Leisure",
     subtitle:
       "Shaded workspaces, putting greens, and dedicated pet spaces designed for everyday outdoor rituals.",
     image: "/under-the-stars/amenity-outdoor-workstation.webp",

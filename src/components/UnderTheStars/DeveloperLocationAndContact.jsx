@@ -68,11 +68,11 @@ const faqs = [
   },
   {
     q: "What is the size of the development?",
-    a: "Under The Stars spans 6 acres with 55% open space and forms part of a larger 20-acre master development.",
+    a: "Under The Stars spans 6 acres, thoughtfully designed with 55% open space. Offering spacious residential villas ranging from 1,871 to 4,736 sq.ft.",
   },
   {
     q: "What amenities are available?",
-    a: "Confirmed brochure amenities include a community clubhouse (gymnasium, multi-purpose hall, rooftop swimming pool, indoor games, table tennis, carrom, chess, PlayStation, co-working space, library), an outdoor sports arena (half basketball court, practice cricket pitch, pickleball court, badminton court), a children's play area with zipline, 20-metre rope course and climbing wall, an outdoor workstation, arrival water feature, jogging tracks, mini golf putting green, and an agility pet park.",
+    a: "Amenities include a community clubhouse (gymnasium, multi-purpose hall, rooftop swimming pool, indoor games, table tennis, carrom, chess, PlayStation, co-working space, library), an outdoor sports arena (half basketball court, practice cricket pitch, pickleball court, badminton court), a children's play area with zipline, 20-metre rope course and climbing wall, an outdoor workstation, arrival water feature, jogging tracks, mini golf putting green, and an agility pet park.",
   },
   {
     q: "How can I get the latest pricing?",
@@ -114,7 +114,7 @@ function LazyNorthBengaluruMap() {
     >
       {shouldLoad ? (
         <iframe
-          src="https://www.google.com/maps?q=13.2221161,77.5440367&z=17&output=embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3883.25!2d77.5414618!3d13.2221161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae2112fb15cc89%3A0xfacb1df779e61811!2sUNDER%20THE%20STARS%3AVILLAS%20BY%20SSD!5e0!3m2!1sen!2sin!4v1716190000000!5m2!1sen!2sin"
           width="100%"
           height="100%"
           style={{ border: 0 }}
@@ -158,7 +158,7 @@ export default function DeveloperLocationAndContact() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-14">
             <p className="text-xs font-semibold tracking-[3px] uppercase text-[#9b7631]">
-              02 / Location &amp; Connectivity
+              Location &amp; Connectivity
             </p>
             <h2 className="mt-2 uts-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#0b1322]">
               A Well-Connected Address in Rajankunte, Bangalore.
@@ -477,8 +477,7 @@ export default function DeveloperLocationAndContact() {
 
           <div className="pt-6 text-[11px] text-slate-400 flex flex-col sm:flex-row justify-between gap-3">
             <p>
-              Under The Stars is a residential project by SSD Housing, promoted by
-              Vinra Estates. RERA Ref: PRM/KA/RERA/1251/472/PR/290126/008434.
+              Under the stars is a Premium Residential Villa Project by SSD housing, promoted by Vinra Estats.
             </p>
             <p>© {new Date().getFullYear()} Vinra Estates. All Rights Reserved.</p>
           </div>
