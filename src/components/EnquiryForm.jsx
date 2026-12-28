@@ -4,7 +4,41 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { User, Phone, Building, CalendarDays } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { sendKbrLeadToEnrichrCrm } from "@/lib/crm";
+import {
+  extractValidIndianMobile,
+  isDuplicateKbrPhone,
+  sendKbrLeadToEnrichrCrm,
+} from "@/lib/crm";
+
+const inFlightKbrPhones = new Set();
+const KBR_SUBMITTED_STORAGE_KEY = "vinra_kbr_submitted_phones";
+
+function hasSubmittedKbrPhoneLocally(last10) {
+  if (!last10 || typeof window === "undefined") return false;
+  try {
+    const raw = window.localStorage.getItem(KBR_SUBMITTED_STORAGE_KEY);
+    if (!raw) return false;
+    const list = JSON.parse(raw);
+    return Array.isArray(list) && list.includes(last10);
+  } catch {
+    return false;
+  }
+}
+
+function markKbrPhoneSubmittedLocally(last10) {
+  if (!last10 || typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(KBR_SUBMITTED_STORAGE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    const next = Array.isArray(list) ? list : [];
+    if (!next.includes(last10)) {
+      next.push(last10);
+      window.localStorage.setItem(KBR_SUBMITTED_STORAGE_KEY, JSON.stringify(next.slice(-50)));
+    }
+  } catch {
+    // Ignore storage quota/privacy-mode errors
+  }
+}
 
 export default function EnquiryForm({
   open,
@@ -96,16 +130,31 @@ export default function EnquiryForm({
     }
 
     const cleanPhone = phone.trim();
+    const kbrLast10 = isKbrLead ? extractValidIndianMobile(cleanPhone) : "";
     const submissionKey = `${cleanPhone}_${effectiveTableName}_${property?.id || propertyTitle || "general"}`;
+
+    // Shared in-flight lock across all KBR Prime form instances on the page
+    if (isKbrLead && kbrLast10 && inFlightKbrPhones.has(kbrLast10)) {
+      return;
+    }
 
     // Session duplicate guard: block repeated submission of same phone for the same property
     if (lastSubmissionKeyRef.current === submissionKey) {
       if (isKbrLead) {
-        router.push("/kbr-prime/thank-you");
+        alert("This mobile number is already registered with us. Our team will contact you shortly!");
       }
       return;
     }
 
+    if (isKbrLead && kbrLast10 && hasSubmittedKbrPhoneLocally(kbrLast10)) {
+      alert("This mobile number is already registered with us. Our team will contact you shortly!");
+      if (setOpen) setOpen(false);
+      return;
+    }
+
+    if (isKbrLead && kbrLast10) {
+      inFlightKbrPhones.add(kbrLast10);
+    }
     submittingRef.current = true;
     setLoading(true);
 
@@ -150,6 +199,19 @@ export default function EnquiryForm({
     }
 
     try {
+      if (isKbrLead && kbrLast10) {
+        const isDuplicate = await isDuplicateKbrPhone(supabase, cleanPhone);
+        if (isDuplicate) {
+          markKbrPhoneSubmittedLocally(kbrLast10);
+          lastSubmissionKeyRef.current = submissionKey;
+          submittingRef.current = false;
+          setLoading(false);
+          if (setOpen) setOpen(false);
+          alert("This mobile number is already registered with us. Our team will contact you shortly!");
+          return;
+        }
+      }
+
       const isKbrRoute =
         typeof window !== "undefined" &&
         window.location.pathname.toLowerCase().includes("kbr");
@@ -204,6 +266,9 @@ export default function EnquiryForm({
       // Mark as permanently submitted for this action
       submittedRef.current = true;
       lastSubmissionKeyRef.current = submissionKey;
+      if (isKbrLead && kbrLast10) {
+        markKbrPhoneSubmittedLocally(kbrLast10);
+      }
       setIsSuccess(true);
 
       if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -237,6 +302,10 @@ export default function EnquiryForm({
       setLoading(false);
       alert(`Error submitting ❌: ${error?.message || "Please try again"}`);
       console.error("Supabase submission error:", error);
+    } finally {
+      if (isKbrLead && kbrLast10) {
+        inFlightKbrPhones.delete(kbrLast10);
+      }
     }
   };
 

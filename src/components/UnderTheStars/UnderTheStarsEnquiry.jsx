@@ -7,7 +7,6 @@ import {
   Mail,
   CheckCircle2,
   X,
-  ShieldCheck,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { supabase } from "@/lib/supabase";
@@ -205,10 +204,7 @@ export default function UnderTheStarsEnquiry({
   if (variant === "section") {
     return (
       <div className="rounded-3xl bg-[#0b1322] p-7 sm:p-10 text-white shadow-2xl border border-white/10">
-        <p className="text-[11px] font-semibold tracking-[3px] uppercase text-[#c9a65b]">
-          Promoted by Vinra Estates
-        </p>
-        <h3 className="mt-2 uts-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+        <h3 className="uts-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
           {heading || "Your Dream Home Could Be Closer Than You Think."}
         </h3>
         <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
@@ -310,11 +306,6 @@ export default function UnderTheStarsEnquiry({
               >
                 {loading ? "Submitting..." : buttonText || "GET PROJECT DETAILS"}
               </button>
-
-              <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-                <ShieldCheck size={13} className="text-[#c9a65b]" />
-                <span>Direct Advisory via Vinra Estates: 6366699888</span>
-              </p>
             </form>
           )}
         </div>
@@ -341,14 +332,7 @@ export default function UnderTheStarsEnquiry({
           <X size={16} />
         </button>
 
-        <p className="text-center text-[11px] font-bold tracking-[2.5px] text-[#9b7631] uppercase">
-          Under The Stars • A Project By SSD Housing
-        </p>
-        <p className="text-center text-[10px] font-semibold tracking-[1.8px] text-stone-500 uppercase mt-0.5">
-          Promoted By Vinra Estates
-        </p>
-
-        <h3 className="mt-2.5 text-center uts-serif text-3xl font-semibold text-[#0b1322]">
+        <h3 className="mt-1 px-6 text-center uts-serif text-3xl font-semibold text-[#0b1322]">
           {heading || "Request Project Details"}
         </h3>
         <p className="mt-1 mb-5 text-center text-xs sm:text-sm text-stone-600">
@@ -431,10 +415,6 @@ export default function UnderTheStarsEnquiry({
             >
               {loading ? "Submitting..." : buttonText || "GET PROJECT DETAILS"}
             </button>
-
-            <p className="text-center text-[11px] text-stone-500">
-              Vinra Estates Real Estate Helpline: 6366699888
-            </p>
           </form>
         )}
       </div>

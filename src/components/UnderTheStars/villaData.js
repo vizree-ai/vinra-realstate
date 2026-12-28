@@ -1,14 +1,14 @@
 export const VILLA_FLOOR_PLANS = [
   {
-    id: "sites-10-21",
-    title: "Sites 10–21",
-    plotSize: "30' × 50'",
-    totalArea: "3,240 Sq.Ft.",
-    totalSqm: "301.08 Sq.M",
-    gf: "86.36 Sq.M + 26.49 Sq.M Parking",
-    ff: "103.48 Sq.M (incl. balcony)",
-    sf: "62.61 Sq.M + 22.14 Sq.M Half Terrace",
-    img: "/under-the-stars/floor-plans/p38.webp",
+    id: "sites-59-60",
+    title: "Sites 59 & 60",
+    plotSize: "30'0\" × 40'0\"",
+    totalArea: "1,200 Sq.Ft.",
+    totalSqm: "246.57 Sq.M",
+    gf: "66.95 Sq.M + 25.27 Sq.M Parking",
+    ff: "86.94 Sq.M (incl. balcony)",
+    sf: "48.35 Sq.M + 19.06 Sq.M Half Terrace",
+    img: "/under-the-stars/floor-plans/p64.webp",
   },
   {
     id: "site-28",

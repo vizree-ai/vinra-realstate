@@ -13,6 +13,36 @@ export function extractValidIndianMobile(value) {
 }
 
 /**
+ * Checks whether a 10-digit phone number already exists as a KBR Prime lead in `kbr-enquiries`.
+ */
+export async function isDuplicateKbrPhone(supabaseClient, phoneValue) {
+  const last10 = extractValidIndianMobile(phoneValue);
+  if (!last10 || !supabaseClient) return false;
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("kbr-enquiries")
+      .select("phone, bhk")
+      .ilike("phone", `%${last10}`)
+      .limit(10);
+
+    if (error || !Array.isArray(data) || data.length === 0) {
+      return false;
+    }
+
+    return data.some((row) => {
+      const dbLast10 = extractValidIndianMobile(row?.phone);
+      const bhkText = String(row?.bhk || "").trim().toLowerCase();
+      // Ignore rows tagged with `Project:` from non-KBR forms sharing the table
+      return dbLast10 === last10 && !bhkText.startsWith("project:");
+    });
+  } catch (err) {
+    console.warn("KBR duplicate phone check failed:", err);
+    return false;
+  }
+}
+
+/**
  * Formats a timestamp in Asia/Kolkata (IST) as "DD MMM YYYY, hh:mm AM/PM".
  */
 export function formatLeadSubmissionDate(dateInput = new Date()) {

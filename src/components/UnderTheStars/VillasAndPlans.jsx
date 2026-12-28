@@ -18,9 +18,9 @@ import UnderTheStarsEnquiry from "./UnderTheStarsEnquiry";
 
 const CURATED_TIER_META = [
   {
-    id: "sites-10-21",
-    tier: "Grand 30×50 Series",
-    rangeLabel: "3,055 – 3,826 Sq.Ft. Range",
+    id: "sites-59-60",
+    tier: "Classic 30×40 Series",
+    rangeLabel: "2,519 – 3,005 Sq.Ft. Range",
   },
   {
     id: "site-28",
