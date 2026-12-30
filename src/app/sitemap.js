@@ -19,12 +19,6 @@ export default function sitemap() {
       images: [`${siteUrl}/under-the-stars/hero-entrance.webp`],
     },
     {
-      url: `${siteUrl}/under-the-silver-moon`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
       url: `${siteUrl}/kbr-prime`,
       lastModified,
       changeFrequency: "weekly",

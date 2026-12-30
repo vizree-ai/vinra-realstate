@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import UnderTheSilverMoon from "@/components/UnderTheSilverMoon";
 
@@ -65,13 +67,12 @@ export const metadata = {
     ],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
+    nocache: true,
     googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      index: false,
+      follow: false,
     },
   },
 };
@@ -215,7 +216,27 @@ const jsonLdFaq = {
   ],
 };
 
-export default function UnderTheSilverMoonPage() {
+export default async function UnderTheSilverMoonPage() {
+  const headerList = await headers();
+  const rawHost = (
+    headerList.get("x-forwarded-host") ||
+    headerList.get("host") ||
+    ""
+  ).toLowerCase();
+  const hostname = rawHost.startsWith("[")
+    ? rawHost.slice(0, rawHost.indexOf("]") + 1)
+    : rawHost.split(":")[0];
+  const isLocalHost =
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname === "::1";
+
+  // Keep Under The Silver Moon local-only until approved for live launch
+  if (process.env.VERCEL || !isLocalHost) {
+    notFound();
+  }
+
   return (
     <div
       className={`${cormorant.variable} ${plusJakarta.variable} utsm-theme`}

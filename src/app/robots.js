@@ -1,5 +1,7 @@
 import { getVinraEstatesOrigin } from "@/lib/siteConfig";
 
+const DISALLOWED_PATHS = ["/api/", "/under-the-silver-moon"];
+
 export default function robots() {
   const siteUrl = getVinraEstatesOrigin();
 
@@ -8,42 +10,42 @@ export default function robots() {
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "OAI-SearchBot",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "ChatGPT-User",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "PerplexityBot",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "ClaudeBot",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "Google-Extended",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "Applebot-Extended",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
       {
         userAgent: "GPTBot",
@@ -52,7 +54,7 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: "/api/",
+        disallow: DISALLOWED_PATHS,
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
