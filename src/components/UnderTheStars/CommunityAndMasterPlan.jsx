@@ -19,19 +19,6 @@ const overviewStats = [
   { figure: "55%", label: "Open Space" }
 ];
 
-const quickFacts = [
-  { label: "Project Name", value: "Under The Stars" },
-  { label: "Configuration", value: "4 BHK G+2 Triplex Villas" },
-  { label: "Total Villas", value: "67" },
-  { label: "Land Area", value: "6 Acres" },
-  { label: "Open Space", value: "55%" },
-  { label: "Built-up Area", value: "1,871–4,736 Sq.Ft." },
-  { label: "Location", value: "Rajankunte, North Bangalore" },
-  { label: "RERA Number", value: "PRM/KA/RERA/1251/472/PR/290126/008434" },
-  { label: "Developer", value: "SSD Housing" },
-  { label: "Promoter", value: "Vinra Estates" },
-];
-
 const masterPlanZones = [
   {
     icon: Home,
@@ -108,52 +95,6 @@ export default function CommunityAndMasterPlan() {
                 </p>
               </div>
             ))}
-          </div>
-
-          {/* PROJECT QUICK FACTS */}
-          <div className="mt-12 rounded-2xl border border-stone-200/90 bg-white overflow-hidden shadow-xs">
-            <div className="border-b border-stone-200/80 bg-[#FAF7F2]/60 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[2.5px] uppercase text-[#9b7631]">
-                  Verified Project Specifications
-                </p>
-                <h3 className="mt-0.5 uts-serif text-2xl sm:text-3xl font-semibold text-[#0b1322]">
-                  Project Quick Facts
-                </h3>
-              </div>
-              <span className="text-xs font-medium text-stone-500">
-                Rajankunte, North Bangalore
-              </span>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead className="sr-only">
-                  <tr>
-                    <th scope="col">Specification</th>
-                    <th scope="col">Information</th>
-                  </tr>
-                </thead>
-                <tbody className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-0">
-                  {quickFacts.map((fact) => (
-                    <tr
-                      key={fact.label}
-                      className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 border-b border-stone-100 md:odd:border-r md:odd:border-stone-100 text-xs sm:text-sm"
-                    >
-                      <th
-                        scope="row"
-                        className="font-medium text-stone-500 shrink-0"
-                      >
-                        {fact.label}
-                      </th>
-                      <td className="font-semibold text-[#0b1322] text-right break-all sm:break-normal">
-                        {fact.value}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
           </div>
 
           {/* COMBINED ABOUT SUB-SECTION (PRESERVES #about ID & ALL CONTENT) */}
