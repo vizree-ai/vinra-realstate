@@ -1,7 +1,7 @@
+import { getVinraEstatesOrigin } from "@/lib/siteConfig";
+
 export default function robots() {
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinraestates.com"
-  ).replace(/\/+$/, "");
+  const siteUrl = getVinraEstatesOrigin();
 
   return {
     rules: [

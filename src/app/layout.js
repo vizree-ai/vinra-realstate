@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavbarWrapper from "@/components/NavbarWrapper";
 import Footer from "@/components/Footer";
+import { getVinraEstatesOrigin } from "@/lib/siteConfig";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinraestates.com",
-  ),
+  metadataBase: new URL(getVinraEstatesOrigin()),
   title: {
     default: "Vinra Estate | Properties in Bangalore",
     template: "%s | Vinra Estate",

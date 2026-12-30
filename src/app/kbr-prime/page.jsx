@@ -14,11 +14,14 @@ export const metadata = {
     "3 BHK apartments Bangalore",
   ],
 
+  alternates: {
+    canonical: "https://www.vinraestates.com/kbr-prime",
+  },
   openGraph: {
     title: "Vinra KBR Prime",
     description: "Luxury apartments with premium amenities in Bangalore.",
-    url: "https://vinraestates.com/kbr-prime",
-    siteName: "Vinra KBR Prime",
+    url: "https://www.vinraestates.com/kbr-prime",
+    siteName: "Vinra Estates",
     images: [
       {
         url: "/kbr1.webp",

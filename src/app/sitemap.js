@@ -1,8 +1,7 @@
-export default function sitemap() {
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinraestates.com"
-  ).replace(/\/+$/, "");
+import { getVinraEstatesOrigin } from "@/lib/siteConfig";
 
+export default function sitemap() {
+  const siteUrl = getVinraEstatesOrigin();
   const lastModified = new Date("2026-12-30T00:00:00.000Z");
 
   return [
@@ -20,13 +19,13 @@ export default function sitemap() {
       images: [`${siteUrl}/under-the-stars/hero-entrance.webp`],
     },
     {
-      url: `${siteUrl}/kbr-prime`,
+      url: `${siteUrl}/under-the-silver-moon`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/BMR_velverde`,
+      url: `${siteUrl}/kbr-prime`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
