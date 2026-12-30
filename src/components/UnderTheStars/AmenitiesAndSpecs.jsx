@@ -189,7 +189,7 @@ export default function AmenitiesAndSpecs() {
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
                 <Image
                   src={currentAmenity.image}
-                  alt={currentAmenity.label}
+                  alt={`Under The Stars clubhouse and community amenities — ${currentAmenity.label} in Rajankunte, North Bangalore`}
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 58vw"
@@ -207,7 +207,7 @@ export default function AmenitiesAndSpecs() {
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
                       <Image
                         src={currentAmenity.secondaryImage}
-                        alt={`${currentAmenity.label} visual`}
+                        alt={`Under The Stars community amenities — ${currentAmenity.label} view`}
                         fill
                         loading="lazy"
                         sizes="350px"
@@ -219,7 +219,7 @@ export default function AmenitiesAndSpecs() {
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
                       <Image
                         src={currentAmenity.tertiaryImage}
-                        alt={`${currentAmenity.label} pet park visual`}
+                        alt="Under The Stars agility pet park and outdoor community amenities in Rajankunte"
                         fill
                         loading="lazy"
                         sizes="350px"

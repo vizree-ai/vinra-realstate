@@ -22,7 +22,7 @@ const locationCategories = [
     icon: TrainFront,
     title: "Major Roads & Railway",
     items: [
-      "Just off State Highway SH-09 (Doddaballapur Road)",
+      "Just off State Highway SH-09, Rajankunte",
       "Rajanukunte Railway Station",
       "Marasandra Junction",
     ],
@@ -55,36 +55,44 @@ const locationCategories = [
 
 const faqs = [
   {
+    q: "What is Under The Stars?",
+    a: "Under The Stars is a gated residential community of 67 private 4 BHK G+2 triplex villas in Rajankunte, North Bangalore. Developed by SSD Housing and promoted by Vinra Estates, the project spans 6 acres with 55% open space.",
+  },
+  {
     q: "Where is Under The Stars located?",
-    a: "Under The Stars is located at Rajankunte, Bangalore, situated just off State Highway SH-09 near Rajanukunte Railway Station, Marasandra Junction, Presidency University, and D-Mart.",
+    a: "Under The Stars is located at Rajankunte, North Bangalore, just off State Highway SH-09. It offers convenient access to Rajanukunte Railway Station, Marasandra Junction, Presidency University, New Manipal Hospital, and D-Mart.",
+  },
+  {
+    q: "Is Under The Stars RERA registered?",
+    a: "Yes, Under The Stars is RERA registered under Karnataka RERA with registration number PRM/KA/RERA/1251/472/PR/290126/008434.",
+  },
+  {
+    q: "How many villas are available?",
+    a: "Under The Stars comprises 67 private 4 BHK residential villas arranged along landscaped internal avenues, a central green park, and a community clubhouse.",
+  },
+  {
+    q: "What is the configuration of the villas?",
+    a: "Every home at Under The Stars is a 4 BHK G+2 triplex villa spanning Ground, First, and Second levels with private terrace spaces and twin covered parking bays.",
+  },
+  {
+    q: "What is the total project area?",
+    a: "Under The Stars covers a total project land area of 6 acres in Rajankunte, North Bangalore.",
+  },
+  {
+    q: "How much open space is available?",
+    a: "The community features 55% open space across its 6-acre site, including a central landscaped park, jogging tracks, and outdoor recreation zones.",
+  },
+  {
+    q: "What is the built-up area of the villas?",
+    a: "The 4 BHK villas at Under The Stars have built-up areas ranging from 1,871 Sq.Ft. to 4,736 Sq.Ft. across multiple site dimensions.",
   },
   {
     q: "Who is the developer of Under The Stars?",
-    a: "Under The Stars is a residential villa project developed by SSD Housing. It is officially promoted by Vinra Estates.",
+    a: "Under The Stars is developed by SSD Housing and officially promoted by Vinra Estates.",
   },
   {
-    q: "What configurations are available?",
-    a: "Under The Stars offers 4 BHK private boutique villas across Ground, First, and Second levels with individual terrace areas. Across 67 Villas, configurations vary by villa dimensions, spanning from 1,871 Sq.Ft. up to 4,736 Sq.Ft.",
-  },
-  {
-    q: "What is the size of the development?",
-    a: "Under The Stars spans 6 acres, thoughtfully designed with 55% open space. Offering spacious residential villas ranging from 1,871 to 4,736 sq.ft.",
-  },
-  {
-    q: "What amenities are available?",
-    a: "Amenities include a community clubhouse (gymnasium, multi-purpose hall, rooftop swimming pool, indoor games, table tennis, carrom, chess, PlayStation, co-working space, library), an outdoor sports arena (half basketball court, practice cricket pitch, pickleball court, badminton court), a children's play area with zipline, 20-metre rope course and climbing wall, an outdoor workstation, arrival water feature, jogging tracks, mini golf putting green, and an agility pet park.",
-  },
-  {
-    q: "How can I get the latest pricing?",
-    a: "Pricing varies by villa dimensions and configuration. Request a private price sheet on this page or call Vinra Estates at 6366699888 for verified current pricing and unit availability.",
-  },
-  {
-    q: "Can I request a villa floor plan?",
-    a: "Yes. You can preview representative Ground, First, and Second floor CAD plans above, or request the Floor Plans dossier from Vinra Estates to receive and download all bespoke villa blueprints directly.",
-  },
-  {
-    q: "How can I schedule a site visit?",
-    a: "You can schedule a guided private tour of Under The Stars at Rajankunte, Bangalore by choosing Site Visit on this page, calling Vinra Estates at 6366699888, or reaching out via WhatsApp.",
+    q: "How can I enquire or schedule a site visit?",
+    a: "You can submit the enquiry form on this page for floor plans and pricing, or call Vinra Estates on +91-6366699888 (or connect via WhatsApp) to schedule a guided site visit in Rajankunte, North Bangalore.",
   },
 ];
 
@@ -223,9 +231,9 @@ export default function DeveloperLocationAndContact() {
                 <p className="text-[11px] font-semibold tracking-[2.5px] uppercase text-[#c9a65b]">
                   Promoted By
                 </p>
-                <h3 className="mt-1 uts-serif text-3xl font-semibold text-white">
+                <h2 className="mt-1 uts-serif text-3xl font-semibold text-white">
                   Vinra Estates
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-300 mt-0.5">
                   A Unit of Vinra Group • Bengaluru
                 </p>

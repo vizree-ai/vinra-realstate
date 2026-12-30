@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinragroup.com",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinraestates.com",
   ),
   title: {
     default: "Vinra Estate | Properties in Bangalore",

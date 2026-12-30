@@ -15,48 +15,58 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const PAGE_URL = "https://www.vinraestates.com/under-the-stars";
+const SITE_URL = "https://www.vinraestates.com";
+const PAGE_URL = `${SITE_URL}/under-the-stars`;
+const HERO_IMAGE = `${SITE_URL}/under-the-stars/hero-entrance.webp`;
+
+const PAGE_TITLE =
+  "Under The Stars | 4 BHK Luxury Villas in Rajankunte, North Bangalore";
+const PAGE_DESCRIPTION =
+  "Discover Under The Stars by SSD Housing, a gated community of 67 private 4 BHK G+2 villas in Rajankunte, North Bangalore. Explore 6 acres, 55% open space, premium amenities and spacious villa plans.";
 
 export const metadata = {
-  title: "Under The Stars Villas in North Bangalore | SSD Housing | Vinra Estates",
-  description:
-    "Explore Under The Stars by SSD Housing at Rajankunte, Bangalore. Discover premium 4 BHK villa living, lifestyle amenities, floor plans and project details with Vinra Estates.",
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   keywords: [
+    "Under The Stars",
     "Under The Stars Villas",
     "Under The Stars SSD Housing",
-    "SSD Housing Villas Bangalore",
-    "4 BHK Villas in North Bangalore",
-    "Villas in Rajankunte",
-    "Villas in Rajankunte Bangalore",
-    "Premium Villas in North Bengaluru",
-    "4 BHK Villas in Rajankunte",
+    "4 BHK villas in Rajankunte Bangalore",
+    "4 BHK villas in Rajanukunte North Bangalore",
+    "Luxury villas in North Bangalore",
+    "Gated community villas in Rajankunte",
+    "RERA approved villas in North Bangalore",
+    "4 BHK G+2 triplex villas Bangalore",
+    "SSD Housing villas Bangalore",
+    "Vinra Estates villas",
+    "Villas off State Highway SH-09",
   ],
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "Under The Stars Villas in North Bangalore | SSD Housing | Vinra Estates",
-    description:
-      "Explore Under The Stars by SSD Housing at Rajankunte, Bangalore. Discover premium 4 BHK villa living, lifestyle amenities, floor plans and project details with Vinra Estates.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
     url: PAGE_URL,
     siteName: "Vinra Estates",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "https://www.vinraestates.com/under-the-stars/hero-entrance.webp",
+        url: HERO_IMAGE,
         width: 1239,
         height: 698,
-        alt: "Under The Stars 4 BHK Villa Community by SSD Housing, Promoted by Vinra Estates",
+        alt: "Under The Stars luxury 4 BHK villa entrance in Rajankunte, North Bangalore",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Under The Stars Villas in North Bangalore | SSD Housing | Vinra Estates",
-    description:
-      "4 BHK boutique villa community at Rajankunte, Bangalore by SSD Housing, promoted by Vinra Estates.",
-    images: ["https://www.vinraestates.com/under-the-stars/hero-entrance.webp"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [HERO_IMAGE],
   },
   robots: {
     index: true,
@@ -66,128 +76,236 @@ export const metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
 
-const jsonLdBreadcrumb = {
+const jsonLdGraph = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
+  "@graph": [
     {
-      "@type": "ListItem",
-      position: 1,
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      inLanguage: "en-IN",
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+      mainEntity: { "@id": `${PAGE_URL}#listing` },
+      about: { "@id": `${PAGE_URL}#residence` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Vinra Estates",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Under The Stars",
+          item: PAGE_URL,
+        },
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${PAGE_URL}#developer`,
+      name: "SSD Housing",
+      url: "https://www.ssdhousing.in/",
+    },
+    {
+      "@type": "RealEstateAgent",
+      "@id": `${SITE_URL}#promoter`,
       name: "Vinra Estates",
-      item: "https://www.vinraestates.com/",
+      url: `${SITE_URL}/`,
+      telephone: "+91-6366699888",
+      areaServed: {
+        "@type": "City",
+        name: "Bangalore",
+      },
     },
     {
-      "@type": "ListItem",
-      position: 2,
+      "@type": "Residence",
+      "@id": `${PAGE_URL}#residence`,
       name: "Under The Stars",
-      item: PAGE_URL,
-    },
-  ],
-};
-
-const jsonLdListing = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateListing",
-  name: "Under The Stars — Premium Villas by SSD Housing",
-  description:
-    "4 BHK villa community at Rajankunte, Bangalore spanning 6 acres with 55% open space, developed by SSD Housing and promoted by Vinra Estates.",
-  url: PAGE_URL,
-  image: "https://www.vinraestates.com/under-the-stars/hero-entrance.webp",
-  provider: {
-    "@type": "Organization",
-    name: "SSD Housing",
-    url: "https://www.ssdhousing.in/",
-  },
-  offeredBy: {
-    "@type": "RealEstateAgent",
-    name: "Vinra Estates",
-    url: "https://www.vinraestates.com/",
-    telephone: "+91-6366699888",
-  },
-  location: {
-    "@type": "Place",
-    name: "Under The Stars, Rajankunte",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Rajankunte, off State Highway SH-09",
-      addressLocality: "Rajankunte, Bangalore",
-      addressRegion: "Karnataka",
-      addressCountry: "IN",
-    },
-  },
-};
-
-const jsonLdFaq = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Where is Under The Stars located?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Under The Stars is located at Rajankunte, Bangalore, situated just off State Highway SH-09 near Rajanukunte Railway Station, Marasandra Junction, Presidency University, and D-Mart.",
+      description:
+        "Gated residential community of 67 private 4 BHK G+2 triplex villas spanning 6 acres with 55% open space in Rajankunte, North Bangalore.",
+      url: PAGE_URL,
+      image: HERO_IMAGE,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Off State Highway SH-09, Rajankunte",
+        addressLocality: "Rajankunte, North Bangalore",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 13.2221161,
+        longitude: 77.5440367,
+      },
+      identifier: {
+        "@type": "PropertyValue",
+        name: "Karnataka RERA Registration Number",
+        value: "PRM/KA/RERA/1251/472/PR/290126/008434",
+      },
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "Configuration",
+          value: "4 BHK G+2 Triplex Villas",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Total Villas",
+          value: "67",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Land Area",
+          value: "6 Acres",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Open Space",
+          value: "55%",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "Built-up Area",
+          value: "1,871–4,736 Sq.Ft.",
+        },
+      ],
+      amenityFeature: [
+        { "@type": "LocationFeatureSpecification", name: "Community Clubhouse", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Rooftop Swimming Pool", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Gymnasium", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Co-working Space & Library", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Half Basketball Court", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Practice Cricket Pitch", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Pickleball & Badminton Courts", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Children's Play Area & Zipline", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Adventure Climbing Wall", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Mini Golf Putting Green", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Outdoor Workstation", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Agility Pet Park", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Central Landscaped Park & Jogging Tracks", value: true },
+      ],
+      containsPlace: {
+        "@type": "SingleFamilyResidence",
+        name: "Under The Stars 4 BHK G+2 Triplex Villa",
+        numberOfRooms: 4,
+        floorSize: {
+          "@type": "QuantitativeValue",
+          minValue: 1871,
+          maxValue: 4736,
+          unitCode: "FTK",
+          unitText: "Sq.Ft.",
+        },
       },
     },
     {
-      "@type": "Question",
-      name: "Who is the developer of Under The Stars?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Under The Stars is developed by SSD Housing (30+ years experience, 60+ completed projects in Bengaluru) and officially promoted by Vinra Estates.",
-      },
+      "@type": "RealEstateListing",
+      "@id": `${PAGE_URL}#listing`,
+      name: "Under The Stars — 4 BHK G+2 Triplex Villas by SSD Housing",
+      description: PAGE_DESCRIPTION,
+      url: PAGE_URL,
+      image: HERO_IMAGE,
+      mainEntity: { "@id": `${PAGE_URL}#residence` },
+      provider: { "@id": `${PAGE_URL}#developer` },
+      offeredBy: { "@id": `${SITE_URL}#promoter` },
     },
     {
-      "@type": "Question",
-      name: "What configurations are available?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Under The Stars offers 4 BHK private villas across Ground, First, and Second levels with terrace spaces, spanning 1,871 Sq.Ft. to 4,736 Sq.Ft. across 67 villas.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the size of the development?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Under The Stars covers 6 acres with 55% open space as part of a larger 20-acre master development.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What amenities are available?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Amenities confirmed in the brochure include a community clubhouse (gymnasium, multi-purpose hall, rooftop swimming pool, indoor games, table tennis, carrom, chess, PlayStation, co-working space, library), half basketball court, practice cricket pitch, pickleball court, badminton court, children's play area, zipline, 20-metre rope course, climbing wall, outdoor workstation, mini golf, arrival water feature, jogging tracks, and pet park.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How can I get the latest pricing?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Connect with the Vinra Estates advisory desk on this page or call +91-6366699888 to receive verified pricing and current villa availability.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I request a villa floor plan?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, representative Ground, First, and Second floor plans are displayed on the page and the full 67-villa CAD dossier can be requested from Vinra Estates.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How can I schedule a site visit?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Book a Site Visit on this page or call Vinra Estates on +91-6366699888 to arrange a guided visit to Under The Stars at Rajankunte, Bangalore.",
-      },
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is Under The Stars?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Under The Stars is a gated residential community of 67 private 4 BHK G+2 triplex villas in Rajankunte, North Bangalore. Developed by SSD Housing and promoted by Vinra Estates, the project spans 6 acres with 55% open space.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where is Under The Stars located?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Under The Stars is located at Rajankunte, North Bangalore, just off State Highway SH-09. It offers convenient access to Rajanukunte Railway Station, Marasandra Junction, Presidency University, New Manipal Hospital, and D-Mart.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is Under The Stars RERA registered?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, Under The Stars is RERA registered under Karnataka RERA with registration number PRM/KA/RERA/1251/472/PR/290126/008434.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How many villas are available?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Under The Stars comprises 67 private 4 BHK residential villas arranged along landscaped internal avenues, a central green park, and a community clubhouse.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the configuration of the villas?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Every home at Under The Stars is a 4 BHK G+2 triplex villa spanning Ground, First, and Second levels with private terrace spaces and twin covered parking bays.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the total project area?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Under The Stars covers a total project land area of 6 acres in Rajankunte, North Bangalore.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How much open space is available?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The community features 55% open space across its 6-acre site, including a central landscaped park, jogging tracks, and outdoor recreation zones.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is the built-up area of the villas?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The 4 BHK villas at Under The Stars have built-up areas ranging from 1,871 Sq.Ft. to 4,736 Sq.Ft. across multiple site dimensions.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Who is the developer of Under The Stars?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Under The Stars is developed by SSD Housing and officially promoted by Vinra Estates.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I enquire or schedule a site visit?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can submit the enquiry form on this page for floor plans and pricing, or call Vinra Estates on +91-6366699888 (or connect via WhatsApp) to schedule a guided site visit in Rajankunte, North Bangalore.",
+          },
+        },
+      ],
     },
   ],
 };
@@ -207,15 +325,7 @@ export default function UnderTheStarsPage() {
       `}</style>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdListing) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
       />
       <UnderTheStars />
     </div>

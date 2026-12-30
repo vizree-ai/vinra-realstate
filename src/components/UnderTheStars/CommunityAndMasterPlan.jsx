@@ -19,6 +19,19 @@ const overviewStats = [
   { figure: "55%", label: "Open Space" }
 ];
 
+const quickFacts = [
+  { label: "Project Name", value: "Under The Stars" },
+  { label: "Configuration", value: "4 BHK G+2 Triplex Villas" },
+  { label: "Total Villas", value: "67" },
+  { label: "Land Area", value: "6 Acres" },
+  { label: "Open Space", value: "55%" },
+  { label: "Built-up Area", value: "1,871–4,736 Sq.Ft." },
+  { label: "Location", value: "Rajankunte, North Bangalore" },
+  { label: "RERA Number", value: "PRM/KA/RERA/1251/472/PR/290126/008434" },
+  { label: "Developer", value: "SSD Housing" },
+  { label: "Promoter", value: "Vinra Estates" },
+];
+
 const masterPlanZones = [
   {
     icon: Home,
@@ -76,7 +89,7 @@ export default function CommunityAndMasterPlan() {
             </h2>
             <p className="mt-5 text-base sm:text-lg text-stone-700 leading-relaxed">
               Planned by <strong>SSD Housing</strong> and promoted by{" "}
-              <strong>Vinra Group</strong>, Under The Stars is envisioned as a
+              <strong>Vinra Estates</strong>, Under The Stars is envisioned as a
               low-density residential sanctuary where private four-bedroom villa
               living meets generous landscaped greens and shared neighbourhood
               spaces.
@@ -95,6 +108,52 @@ export default function CommunityAndMasterPlan() {
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* PROJECT QUICK FACTS */}
+          <div className="mt-12 rounded-2xl border border-stone-200/90 bg-white overflow-hidden shadow-xs">
+            <div className="border-b border-stone-200/80 bg-[#FAF7F2]/60 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-semibold tracking-[2.5px] uppercase text-[#9b7631]">
+                  Verified Project Specifications
+                </p>
+                <h3 className="mt-0.5 uts-serif text-2xl sm:text-3xl font-semibold text-[#0b1322]">
+                  Project Quick Facts
+                </h3>
+              </div>
+              <span className="text-xs font-medium text-stone-500">
+                Rajankunte, North Bangalore
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Specification</th>
+                    <th scope="col">Information</th>
+                  </tr>
+                </thead>
+                <tbody className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:gap-x-0">
+                  {quickFacts.map((fact) => (
+                    <tr
+                      key={fact.label}
+                      className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 border-b border-stone-100 md:odd:border-r md:odd:border-stone-100 text-xs sm:text-sm"
+                    >
+                      <th
+                        scope="row"
+                        className="font-medium text-stone-500 shrink-0"
+                      >
+                        {fact.label}
+                      </th>
+                      <td className="font-semibold text-[#0b1322] text-right break-all sm:break-normal">
+                        {fact.value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* COMBINED ABOUT SUB-SECTION (PRESERVES #about ID & ALL CONTENT) */}
@@ -125,7 +184,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-12 relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg">
                 <Image
                   src="/under-the-stars/community-aerial.webp"
-                  alt="Aerial community render of Under The Stars 4 BHK Villas at Rajankunte, Bangalore"
+                  alt="Under The Stars luxury 4 BHK gated villa enclave aerial view in Rajankunte, North Bangalore"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
@@ -135,7 +194,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-5 relative aspect-[766/732] overflow-hidden rounded-2xl shadow-md">
                 <Image
                   src="/under-the-stars/villa-exterior.webp"
-                  alt="Under The Stars 4 BHK Private Villa Exterior Elevation"
+                  alt="Under The Stars luxury 4 BHK villa exterior in Rajankunte, North Bangalore"
                   fill
                   sizes="(max-width: 1024px) 50vw, 24vw"
                   className="object-cover"
@@ -145,7 +204,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-7 relative min-h-[220px] overflow-hidden rounded-2xl shadow-md">
                 <Image
                   src="/under-the-stars/villa-streetscape.webp"
-                  alt="Under The Stars boutique villa streetscape view"
+                  alt="Under The Stars 4 BHK villa streetscape and landscaped avenues in Rajankunte, North Bangalore"
                   fill
                   sizes="(max-width: 1024px) 50vw, 34vw"
                   className="object-cover"
@@ -222,7 +281,7 @@ export default function CommunityAndMasterPlan() {
               <div className="relative w-full h-[360px] sm:h-[460px] md:h-[600px]">
                 <Image
                   src="/under-the-stars/master-plan.webp"
-                  alt="Under The Stars Master Plan showing 67 4 BHK Villas and Clubhouse"
+                  alt="Under The Stars master plan showing 67 luxury 4 BHK villas and clubhouse across 6 acres in Rajankunte, North Bangalore"
                   fill
                   sizes="(max-width: 1024px) 100vw, 1200px"
                   className={`object-cover md:object-contain transition-all duration-700 ${masterPlanUnlocked
@@ -350,7 +409,7 @@ export default function CommunityAndMasterPlan() {
           >
             <Image
               src="/under-the-stars/master-plan.webp"
-              alt="Under The Stars Master Plan Full View"
+              alt="Under The Stars full-resolution master plan layout in Rajankunte, North Bangalore"
               fill
               sizes="100vw"
               className="object-contain p-2"

@@ -122,7 +122,7 @@ export default function VillasAndPlans() {
                   >
                     <Image
                       src={plan.img}
-                      alt={`Under The Stars ${plan.tier} (${plan.title}) 4 BHK Villa Floor Plan (${plan.plotSize}, ${plan.totalArea})`}
+                      alt={`Under The Stars villa floor plan — ${plan.tier} (${plan.plotSize}, ${plan.totalArea})`}
                       fill
                       loading="lazy"
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -257,7 +257,7 @@ export default function VillasAndPlans() {
                 >
                   <Image
                     src={item.src}
-                    alt={`${item.title} — ${item.subheading}`}
+                    alt={`${item.title} — Under The Stars 4 BHK villas in Rajankunte, North Bangalore`}
                     fill
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 45vw"
@@ -357,7 +357,7 @@ export default function VillasAndPlans() {
             <div className="relative h-[70vh] w-full">
               <Image
                 src={FEATURED_GALLERY[galleryLightboxIdx].src}
-                alt={FEATURED_GALLERY[galleryLightboxIdx].title}
+                alt={`${FEATURED_GALLERY[galleryLightboxIdx].title} — Under The Stars Rajankunte`}
                 fill
                 sizes="100vw"
                 className="object-contain"

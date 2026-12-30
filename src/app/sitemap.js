@@ -1,28 +1,33 @@
 export default function sitemap() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinragroup.com";
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinraestates.com"
+  ).replace(/\/+$/, "");
+
+  const lastModified = new Date("2026-12-30T00:00:00.000Z");
 
   return [
     {
       url: siteUrl,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
-      priority: 1,
+      priority: 1.0,
+    },
+    {
+      url: `${siteUrl}/under-the-stars`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: [`${siteUrl}/under-the-stars/hero-entrance.webp`],
     },
     {
       url: `${siteUrl}/kbr-prime`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/BMR_velverde`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/under-the-stars`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },

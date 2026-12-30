@@ -220,7 +220,7 @@ export default function HeroSection() {
           {/* Mobile Portrait Background (Uploaded Mobile Image 1) */}
           <Image
             src="/under-the-stars/hero-daylight-mobile-bg.webp"
-            alt="Under The Stars by SSD Housing Sunlit Entrance Mobile View in Rajankunte, Bangalore"
+            alt="Under The Stars luxury 4 BHK villa entrance in Rajankunte, North Bangalore"
             fill
             priority
             sizes="100vw"
@@ -230,7 +230,7 @@ export default function HeroSection() {
           {/* Desktop Background */}
           <Image
             src="/under-the-stars/ssd.png"
-            alt="Under The Stars by SSD Housing Sunlit Grand Entrance in Rajankunte, Bangalore"
+            alt="Under The Stars luxury 4 BHK gated villa entrance by SSD Housing in Rajankunte, North Bangalore"
             fill
             priority
             sizes="100vw"
@@ -245,7 +245,7 @@ export default function HeroSection() {
             <div className="w-[140px] sm:w-[175px] xl:w-[195px]">
               <Image
                 src="/under-the-stars/logo-under-the-stars-dark.webp"
-                alt="Under The Stars — Premium Boutique Villas"
+                alt="Under The Stars 4 BHK Villas wordmark logo"
                 width={806}
                 height={271}
                 priority
