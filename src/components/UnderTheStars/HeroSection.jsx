@@ -284,7 +284,7 @@ export default function HeroSection() {
 
             {/* SUBTITLE */}
             <p className="mt-2.5 sm:mt-3 max-w-xl text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-snug sm:leading-relaxed">
-              Developed by SSD Housing and promoted by Vinra Group, Under The Stars offers 67 private 4 BHK G+2 triplex villas across 6 acres with 55% open space in Rajankunte, Bangalore.
+              Developed by SSD Housing and promoted by Vinra Group, Under The Stars offers 67 private 4 BHK G+2 villas across 6 acres with 55% open space in Rajankunte, Bangalore.
             </p>
 
             {/* 3-COLUMN ICON HIGHLIGHTS ROW */}

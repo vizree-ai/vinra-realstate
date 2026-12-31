@@ -39,7 +39,7 @@ export const metadata = {
     "SSD Housing villas in Bangalore",
     "Under The Stars Vinra Group",
     "4 BHK villas in Rajankunte Bangalore",
-    "4 BHK G+2 triplex villas North Bangalore",
+    "4 BHK G+2 villas North Bangalore",
     "RERA approved villas in North Bangalore",
     "Vinra Estates Under The Stars",
   ],
@@ -137,7 +137,7 @@ const jsonLdGraph = {
       name: "Under The Stars by SSD Housing",
       alternateName: "Under The Stars",
       description:
-        "Under The Stars by SSD Housing is a gated residential community of 67 private 4 BHK G+2 triplex villas spanning 6 acres with 55% open space in Rajankunte, North Bangalore, promoted by Vinra Group.",
+        "Under The Stars by SSD Housing is a gated residential community of 67 private 4 BHK G+2 villas spanning 6 acres with 55% open space in Rajankunte, North Bangalore, promoted by Vinra Group.",
       url: PAGE_URL,
       image: HERO_IMAGE,
       address: {
@@ -171,7 +171,7 @@ const jsonLdGraph = {
         {
           "@type": "PropertyValue",
           name: "Configuration",
-          value: "4 BHK G+2 Triplex Villas",
+          value: "4 BHK G+2 Villas",
         },
         {
           "@type": "PropertyValue",
@@ -211,7 +211,7 @@ const jsonLdGraph = {
       ],
       containsPlace: {
         "@type": "SingleFamilyResidence",
-        name: "Under The Stars 4 BHK G+2 Triplex Villa",
+        name: "Under The Stars 4 BHK G+2 Villa",
         numberOfRooms: 4,
         floorSize: {
           "@type": "QuantitativeValue",
@@ -225,7 +225,7 @@ const jsonLdGraph = {
     {
       "@type": "RealEstateListing",
       "@id": `${PAGE_URL}#listing`,
-      name: "Under The Stars by SSD Housing — 4 BHK G+2 Triplex Villas",
+      name: "Under The Stars by SSD Housing — 4 BHK G+2 Villas",
       description: PAGE_DESCRIPTION,
       url: PAGE_URL,
       image: HERO_IMAGE,
@@ -242,7 +242,7 @@ const jsonLdGraph = {
           name: "What is Under The Stars by SSD Housing?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Under The Stars by SSD Housing is a gated residential community of 67 private 4 BHK G+2 triplex villas in Rajankunte, North Bangalore. Spread across 6 acres with 55% open space, the project is promoted by Vinra Group (Vinra Estates).",
+            text: "Under The Stars by SSD Housing is a gated residential community of 67 private 4 BHK G+2 villas in Rajankunte, North Bangalore. Spread across 6 acres with 55% open space, the project is promoted by Vinra Group (Vinra Estates).",
           },
         },
         {
@@ -274,7 +274,7 @@ const jsonLdGraph = {
           name: "How many villas are available?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Under The Stars comprises a total of 67 private 4 BHK G+2 triplex villas across a 6-acre gated layout with 55% open space.",
+            text: "Under The Stars comprises a total of 67 private 4 BHK G+2 villas across a 6-acre gated layout with 55% open space.",
           },
         },
         {
@@ -282,7 +282,7 @@ const jsonLdGraph = {
           name: "What is the configuration?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Every home at Under The Stars is a 4 BHK G+2 triplex villa spanning Ground, First, and Second levels with private terrace spaces, twin covered parking bays, and built-up areas ranging from 1,871 Sq.Ft. to 4,736 Sq.Ft.",
+            text: "Every home at Under The Stars is a 4 BHK G+2 villa spanning Ground, First, and Second levels with private terrace spaces, twin covered parking bays, and built-up areas ranging from 1,871 Sq.Ft. to 4,736 Sq.Ft.",
           },
         },
         {

@@ -56,7 +56,7 @@ const locationCategories = [
 const faqs = [
   {
     q: "What is Under The Stars by SSD Housing?",
-    a: "Under The Stars by SSD Housing is a gated residential community of 67 private 4 BHK G+2 triplex villas in Rajankunte, North Bangalore, spanning 6 acres with 55% open space.",
+    a: "Under The Stars by SSD Housing is a gated residential community of 67 private 4 BHK G+2 villas in Rajankunte, North Bangalore, spanning 6 acres with 55% open space.",
   },
   {
     q: "Where is Under The Stars by SSD Housing located?",
@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: "What is the configuration?",
-    a: "The project offers 4 BHK G+2 triplex villas with built-up areas ranging from 1,871 Sq.Ft. to 4,736 Sq.Ft. across Ground, First, and Second levels.",
+    a: "The project offers 4 BHK G+2 villas with built-up areas ranging from 1,871 Sq.Ft. to 4,736 Sq.Ft. across Ground, First, and Second levels.",
   },
   {
     q: "What is the RERA registration number?",
