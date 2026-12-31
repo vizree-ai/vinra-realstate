@@ -1,6 +1,6 @@
 # Under The Stars — Vinra Estates
 
-> Official project information for Under The Stars, a gated residential community of 67 private 4 BHK G+2 triplex villas in Rajankunte, North Bangalore, developed by SSD Housing and promoted by Vinra Estates.
+> Official project information for Under The Stars by SSD Housing, a gated residential community of 67 private 4 BHK G+2 triplex villas in Rajankunte, North Bangalore, developed by SSD Housing and promoted by Vinra Group (Vinra Estates).
 
 ## Verified Project Facts
 - **Project Name:** Under The Stars
@@ -14,7 +14,7 @@
 - **Coordinates:** 13.2221161, 77.5440367
 - **RERA Registration Number:** PRM/KA/RERA/1251/472/PR/290126/008434
 - **Developer:** SSD Housing (https://www.ssdhousing.in/)
-- **Promoter:** Vinra Estates (https://www.vinraestates.com/)
+- **Promoter:** Vinra Group / Vinra Estates (https://www.vinraestates.com/)
 - **Official Project URL:** https://www.vinraestates.com/under-the-stars
 - **Enquiry Helpline:** +91-6366699888
 

@@ -41,7 +41,21 @@ function AboutMain() {
                 <p>
                   Our focus on quality, innovation, and customer satisfaction
                   has made us a preferred choice for homebuyers and investors
-                  alike.
+                  alike—including featured promoted developments such as{" "}
+                  <Link
+                    href="/under-the-stars"
+                    className="font-medium text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
+                  >
+                    Under The Stars by SSD Housing
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/under-the-stars#location"
+                    className="font-medium text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
+                  >
+                    Under The Stars Rajankunte
+                  </Link>{" "}
+                  villas in North Bangalore.
                 </p>
               </div>
 

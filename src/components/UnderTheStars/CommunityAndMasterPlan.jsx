@@ -76,10 +76,16 @@ export default function CommunityAndMasterPlan() {
             </h2>
             <p className="mt-5 text-base sm:text-lg text-stone-700 leading-relaxed">
               Planned by <strong>SSD Housing</strong> and promoted by{" "}
-              <strong>Vinra Estates</strong>, Under The Stars is envisioned as a
-              low-density residential sanctuary where private four-bedroom villa
-              living meets generous landscaped greens and shared neighbourhood
-              spaces.
+              <strong>Vinra Group</strong> (Vinra Estates),{" "}
+              <a
+                href="#specifications"
+                className="underline decoration-[#8C6E4B]/50 underline-offset-4 hover:text-[#5B432C] transition"
+              >
+                Under The Stars project specifications
+              </a>{" "}
+              reflect a low-density residential sanctuary where private
+              four-bedroom villa living meets generous landscaped greens and
+              shared neighbourhood spaces.
             </p>
           </div>
 
@@ -108,10 +114,18 @@ export default function CommunityAndMasterPlan() {
               </h2>
               <div className="h-[2px] w-16 bg-[#c9a65b]" />
               <p className="text-base text-stone-700 leading-relaxed">
-                Under The Stars brings together spacious four-bedroom villas,
-                landscaped outdoor spaces and lifestyle amenities. Located at
-                Rajankunte, Bangalore, this residential community is designed around family
-                life, offering space for shared experiences and private moments.
+                Under The Stars by SSD Housing brings together spacious
+                four-bedroom villas, landscaped outdoor spaces and lifestyle
+                amenities. Located at{" "}
+                <a
+                  href="#location"
+                  className="underline decoration-[#8C6E4B]/50 underline-offset-4 hover:text-[#5B432C] transition"
+                >
+                  Under The Stars Rajankunte
+                </a>
+                , Bangalore, this residential community is designed around
+                family life, offering space for shared experiences and private
+                moments.
               </p>
               <p className="text-sm text-stone-600 leading-relaxed">
                 The enclave comprises 67 private 4 BHK villas nestled along shaded internal

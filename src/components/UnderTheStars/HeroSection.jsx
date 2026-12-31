@@ -262,7 +262,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
-            className="mt-3 mb-auto md:my-auto py-2 sm:py-4 max-w-xl"
+            className="mt-3 mb-auto md:my-auto py-2 sm:py-4 max-w-2xl"
           >
             {/* EYEBROW */}
             <div className="flex items-center gap-2.5 sm:gap-3">
@@ -273,20 +273,18 @@ export default function HeroSection() {
             </div>
 
             {/* HEADLINE */}
-            <h1 className="mt-2 sm:mt-2.5 uts-serif text-[30px] sm:text-4xl lg:text-[48px] xl:text-[54px] font-semibold leading-[1.06] tracking-tight text-[#2B221B]">
-              Premium 4 BHK Villas <br />
-              in Rajankunte, Bangalore
+            <h1 className="mt-2 sm:mt-2.5 uts-serif text-[24px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-semibold leading-[1.1] tracking-tight text-[#2B221B]">
+              Under The Stars by SSD Housing – Premium 4 BHK Villas in Rajankunte, Bangalore
             </h1>
 
             <p className="sr-only">
               UNDER THE STARS — Room for Life. Space to Belong. A Project By SSD
-              Housing, Promoted By Vinra Estates.
+              Housing, Promoted By Vinra Group (Vinra Estates).
             </p>
 
             {/* SUBTITLE */}
-            <p className="mt-2.5 sm:mt-3 max-w-lg text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-snug sm:leading-relaxed">
-              Boutique villa community at Rajankunte, Bangalore, designed for space,
-              privacy and a better family life.
+            <p className="mt-2.5 sm:mt-3 max-w-xl text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-snug sm:leading-relaxed">
+              Developed by SSD Housing and promoted by Vinra Group, Under The Stars offers 67 private 4 BHK G+2 triplex villas across 6 acres with 55% open space in Rajankunte, Bangalore.
             </p>
 
             {/* 3-COLUMN ICON HIGHLIGHTS ROW */}
@@ -384,7 +382,7 @@ export default function HeroSection() {
                     PROMOTED BY
                   </p>
                   <p className="text-xs sm:text-sm font-bold text-[#2B221B]">
-                    Vinra Estates
+                    Vinra Group (Vinra Estates)
                   </p>
                 </div>
               </div>

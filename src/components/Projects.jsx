@@ -86,7 +86,21 @@ export default function Projects() {
           {/* SUBTEXT */}
           <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
             Thousands of luxury home enthusiasts just like you visit our
-            website.
+            website. Explore featured communities including{" "}
+            <Link
+              href="/under-the-stars"
+              className="text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
+            >
+              Under The Stars by SSD Housing
+            </Link>{" "}
+            for{" "}
+            <Link
+              href="/under-the-stars#specifications"
+              className="text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
+            >
+              SSD Housing villas in Bangalore
+            </Link>
+            .
           </p>
         </div>
 
