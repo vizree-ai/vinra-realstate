@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: "What is the price?",
-    a: "Official villa pricing for Under The Stars by SSD Housing depends on plot dimensions and unit selection; you can request the latest price sheet by submitting an enquiry on this page or calling +91-6366699888.",
+    a: "Official villa pricing for Under The Stars by SSD Housing depends on plot dimensions and unit selection; you can request the latest price sheet by submitting an enquiry on this page or using our Contact Us helpline.",
   },
   {
     q: "How can I view floor plans?",
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: "How can I schedule a site visit?",
-    a: "You can schedule a guided site visit in Rajankunte, North Bangalore by submitting the enquiry form on this page or contacting Vinra Group (Vinra Estates) at +91-6366699888.",
+    a: "You can schedule a guided site visit in Rajankunte, North Bangalore by submitting the enquiry form on this page or connecting with Vinra Group (Vinra Estates) via WhatsApp or the Contact Us section.",
   },
 ];
 
@@ -269,10 +269,11 @@ export default function DeveloperLocationAndContact() {
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <a
                 href="tel:+916366699888"
+                aria-label="Call Vinra Estates Advisory Desk"
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#c9a65b] hover:bg-[#d8b872] px-5 py-3 text-sm font-bold text-[#091220] transition"
               >
                 <Phone size={15} />
-                <span>Call 6366699888</span>
+                <span>Call Advisor</span>
               </a>
               <a
                 href="https://wa.me/916366699888?text=Hi%20Vinra%20Estates%2C%20I%20would%20like%20details%20for%20Under%20The%20Stars%204%20BHK%20Villas%20by%20SSD%20Housing."
@@ -506,7 +507,7 @@ export default function DeveloperLocationAndContact() {
 
         <a
           href="tel:+916366699888"
-          aria-label="Call Vinra Estates Real Estate Helpline 6366699888"
+          aria-label="Call Vinra Estates Advisory Desk"
           className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0b1322] border border-[#c9a65b]/50 text-[#e6c884] shadow-xl hover:scale-105 transition"
         >
           <FaPhoneAlt className="text-base" />

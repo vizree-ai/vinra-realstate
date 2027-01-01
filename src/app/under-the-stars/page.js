@@ -298,7 +298,7 @@ const jsonLdGraph = {
           name: "What is the price?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Official pricing for Under The Stars by SSD Housing varies by villa dimensions and unit availability. Please submit the enquiry form on this page or call +91-6366699888 to receive the verified price sheet from Vinra Group.",
+            text: "Official pricing for Under The Stars by SSD Housing varies by villa dimensions and unit availability. Please submit the enquiry form on this page or reach Vinra Group via the Contact Us section to receive the verified price sheet.",
           },
         },
         {
@@ -314,7 +314,7 @@ const jsonLdGraph = {
           name: "How can I schedule a site visit?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "You can schedule a guided site visit to Under The Stars in Rajankunte, Bangalore by clicking Book a Site Visit, submitting the enquiry form on this page, or calling +91-6366699888.",
+            text: "You can schedule a guided site visit to Under The Stars in Rajankunte, Bangalore by clicking Book a Site Visit, submitting the enquiry form on this page, or reaching Vinra Group via the Contact Us section.",
           },
         },
       ],

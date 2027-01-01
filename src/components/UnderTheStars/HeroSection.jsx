@@ -390,10 +390,11 @@ export default function HeroSection() {
 
             <a
               href="tel:+916366699888"
+              aria-label="Call Vinra Estates Advisory Desk"
               className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[#5B432C] hover:text-[#2B221B] transition"
             >
               <Phone size={13} />
-              <span>Contact Us: 6366699888</span>
+              <span>Contact Us</span>
             </a>
           </div>
         </div>
