@@ -22,7 +22,7 @@ const HERO_IMAGE = `${SITE_URL}/under-the-stars/hero-entrance.webp`;
 const PAGE_TITLE =
   "Under The Stars by SSD Housing | 4 BHK Villas in Bangalore";
 const PAGE_DESCRIPTION =
-  "Discover Under The Stars by SSD Housing in Rajankunte, North Bangalore. Explore 67 premium 4 BHK G+2 villas, project specifications, amenities, floor plans and RERA details with Vinra Group.";
+  "Discover Under The Stars by SSD Housing in Rajankunte, North Bangalore. 67 premium 4 BHK G+2 villas starting from ₹2 Cr onwards across 6 acres with 55% open space. Explore plans & RERA details with Vinra Group.";
 
 export const metadata = {
   title: {
@@ -193,6 +193,11 @@ const jsonLdGraph = {
           name: "Built-up Area",
           value: "1,871–4,736 Sq.Ft.",
         },
+        {
+          "@type": "PropertyValue",
+          name: "Starting Price",
+          value: "₹2 Cr Onwards",
+        },
       ],
       amenityFeature: [
         { "@type": "LocationFeatureSpecification", name: "Community Clubhouse", value: true },
@@ -298,7 +303,7 @@ const jsonLdGraph = {
           name: "What is the price?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Official pricing for Under The Stars by SSD Housing varies by villa dimensions and unit availability. Please submit the enquiry form on this page or reach Vinra Group via the Contact Us section to receive the verified price sheet.",
+            text: "Under The Stars by SSD Housing villas start from ₹2 Cr onwards, varying by villa dimensions and unit availability. Submit the enquiry form on this page or reach Vinra Group via the Contact Us section to receive the verified price sheet.",
           },
         },
         {

@@ -16,7 +16,8 @@ import UnderTheStarsEnquiry from "./UnderTheStarsEnquiry";
 const overviewStats = [
   { figure: "6 ACRES", label: "Villa Development" },
   { figure: "4 BHK", label: "Villa Living" },
-  { figure: "55%", label: "Open Space" }
+  { figure: "55%", label: "Open Space" },
+  { prefix: "₹", highlight: "2", figure: " Cr*", label: "Price Onwards" },
 ];
 
 const masterPlanZones = [
@@ -89,11 +90,17 @@ export default function CommunityAndMasterPlan() {
             </p>
           </div>
 
-          {/* THREE PROMINENT EDITORIAL STATISTICS (LARGE TYPOGRAPHY, MINIMAL HAIRLINES) */}
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-y border-stone-300/80 divide-y sm:divide-y-0 sm:divide-x divide-stone-300/80">
+          {/* FOUR PROMINENT EDITORIAL STATISTICS (LARGE TYPOGRAPHY, MINIMAL HAIRLINES) */}
+          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-stone-300/80 divide-y sm:divide-y-0 lg:divide-x divide-stone-300/80">
             {overviewStats.map((stat, idx) => (
-              <div key={idx} className="py-7 sm:py-10 px-2 sm:px-8 sm:first:pl-0">
-                <p className="uts-serif text-4xl sm:text-5xl xl:text-[56px] font-semibold tracking-tight text-[#0b1322]">
+              <div key={idx} className="py-7 sm:py-10 px-2 sm:px-6 lg:first:pl-0">
+                <p className="uts-serif lining-nums text-4xl sm:text-5xl xl:text-[56px] font-semibold tracking-tight text-[#0b1322]">
+                  {stat.prefix}
+                  {stat.highlight && (
+                    <span className="text-[1.15em] font-bold">
+                      {stat.highlight}
+                    </span>
+                  )}
                   {stat.figure}
                 </p>
                 <p className="mt-2.5 text-xs sm:text-sm font-medium tracking-wide text-stone-600">

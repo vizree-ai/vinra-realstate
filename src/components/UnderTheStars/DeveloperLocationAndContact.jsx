@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: "What is the price?",
-    a: "Official villa pricing for Under The Stars by SSD Housing depends on plot dimensions and unit selection; you can request the latest price sheet by submitting an enquiry on this page or using our Contact Us helpline.",
+    a: "Under The Stars by SSD Housing villas start from ₹2 Cr onwards, depending on plot dimensions and unit selection; submit an enquiry on this page or reach our Contact Us helpline for the detailed price sheet.",
   },
   {
     q: "How can I view floor plans?",
@@ -464,10 +464,11 @@ export default function DeveloperLocationAndContact() {
               </p>
               <a
                 href="tel:+916366699888"
-                className="inline-flex items-center gap-2 uts-serif text-3xl font-semibold text-white hover:text-[#e6c884] transition"
+                aria-label="Call Vinra Estates Advisory Desk"
+                className="inline-flex items-center gap-2 uts-serif text-2xl font-semibold text-white hover:text-[#e6c884] transition"
               >
                 <Phone size={18} className="text-[#c9a65b]" />
-                <span>6366699888</span>
+                <span>Call Advisory Desk</span>
               </a>
 
               <div className="pt-2 space-y-2 text-xs text-slate-300">

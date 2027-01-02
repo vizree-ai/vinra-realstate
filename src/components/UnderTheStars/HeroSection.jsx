@@ -213,7 +213,7 @@ export default function HeroSection() {
 
       <section
         id="hero"
-        className="relative h-[100dvh] max-h-[100dvh] w-full max-w-full overflow-hidden bg-[#FAF6F0] text-[#2B221B] flex flex-col justify-between pt-16 sm:pt-[76px]"
+        className="relative h-[100dvh] max-h-[100dvh] w-full max-w-full overflow-hidden bg-[#FAF6F0] text-[#2B221B] flex flex-col justify-between pt-12 sm:pt-[84px]"
       >
         {/* ARCHITECTURAL ENTRANCE BACKGROUNDS (DESKTOP + DEDICATED MOBILE PORTRAIT) */}
         <div className="absolute inset-0 pointer-events-none">
@@ -238,10 +238,10 @@ export default function HeroSection() {
           />
         </div>
 
-        {/* HERO CONTENT (CENTERED IN MIDDLE WITH BALANCED TOP & BOTTOM SPACE) */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between py-3 sm:py-5 lg:py-6">
+        {/* HERO CONTENT (BALANCED TOP SPACING SO EDITORIAL COPY SITS HIGHER) */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col justify-between py-2 sm:py-3 lg:py-4">
           {/* COMPACT PROJECT WORDMARK & RERA ROW */}
-          <div className="flex flex-col items-start md:items-end shrink-0">
+          <div className="mt-7 sm:mt-8 md:mt-0 flex flex-col items-start md:items-end shrink-0">
             <div className="w-[140px] sm:w-[175px] xl:w-[195px]">
               <Image
                 src="/under-the-stars/logo-under-the-stars-dark.webp"
@@ -262,7 +262,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
-            className="mt-3 mb-auto md:my-auto py-2 sm:py-4 max-w-2xl"
+            className="mt-2 mb-auto md:-mt-2 lg:-mt-4 md:-ml-3 lg:-ml-6 xl:-ml-10 md:mb-auto py-1 sm:py-2 max-w-2xl"
           >
             {/* EYEBROW */}
             <div className="flex items-center gap-2.5 sm:gap-3">
@@ -273,7 +273,7 @@ export default function HeroSection() {
             </div>
 
             {/* HEADLINE */}
-            <h1 className="mt-2 sm:mt-2.5 uts-serif text-[24px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-semibold leading-[1.1] tracking-tight text-[#2B221B]">
+            <h1 className="mt-3.5 sm:mt-4 uts-serif text-[24px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-semibold leading-[1.16] tracking-tight text-[#2B221B]">
               Under The Stars by SSD Housing – Premium 4 BHK Villas in Rajankunte, Bangalore
             </h1>
 
@@ -283,12 +283,12 @@ export default function HeroSection() {
             </p>
 
             {/* SUBTITLE */}
-            <p className="mt-2.5 sm:mt-3 max-w-xl text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-snug sm:leading-relaxed">
-              Developed by SSD Housing and promoted by Vinra Group, Under The Stars offers 67 private 4 BHK G+2 villas across 6 acres with 55% open space in Rajankunte, Bangalore.
+            <p className="mt-4 sm:mt-5 max-w-xl text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-relaxed">
+              Developed by SSD Housing and promoted by Vinra Group, Under The Stars offers 67 private 4 BHK G+2 villas starting from ₹2 Cr* onwards across <br />6 acres with 55% open space in Rajankunte, Bangalore.
             </p>
 
             {/* 3-COLUMN ICON HIGHLIGHTS ROW */}
-            <div className="mt-4 sm:mt-6 grid grid-cols-3 divide-x divide-[#D8CEC0]/80 max-w-md">
+            <div className="mt-6 sm:mt-7 grid grid-cols-3 divide-x divide-[#D8CEC0]/80 max-w-md">
               <div className="flex flex-col items-center text-center py-0.5 pr-1.5 sm:pr-4">
                 <Home size={16} strokeWidth={1.75} className="text-[#5B432C] mb-1 sm:mb-1.5" />
                 <span className="text-[10px] sm:text-xs font-semibold text-[#2B221B] leading-tight sm:leading-snug">
@@ -314,7 +314,7 @@ export default function HeroSection() {
             </div>
 
             {/* TWO SIDE-BY-SIDE BUTTONS (BOOK A SITE VISIT + RAJANKUNTE LOCATION) */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
               <button
                 type="button"
                 onClick={() =>
@@ -394,7 +394,7 @@ export default function HeroSection() {
               className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[#5B432C] hover:text-[#2B221B] transition"
             >
               <Phone size={13} />
-              <span>Contact Us</span>
+              <span>Contact Us: 6366699888</span>
             </a>
           </div>
         </div>
