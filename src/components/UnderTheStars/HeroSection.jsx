@@ -111,7 +111,6 @@ export default function HeroSection() {
                   Under The Stars
                 </p>
                 <p className="text-[10px] font-semibold tracking-[1.4px] uppercase text-[#7A6B5D]">
-                  4 BHK Villas • Rajankunte, Bangalore
                 </p>
               </div>
             </div>
@@ -174,7 +173,6 @@ export default function HeroSection() {
                 Under The Stars
               </p>
               <p className="text-[11px] font-medium text-[#7A6B5D]">
-                4 BHK Private Villas • Rajankunte, Bangalore
               </p>
             </div>
             <nav
@@ -220,7 +218,7 @@ export default function HeroSection() {
           {/* Mobile Portrait Background (Uploaded Mobile Image 1) */}
           <Image
             src="/under-the-stars/hero-daylight-mobile-bg.webp"
-            alt="Under The Stars luxury 4 BHK villa entrance in Rajankunte, North Bangalore"
+            alt="Under The Stars by SSD Housing 4 BHK villas in North Bangalore"
             fill
             priority
             sizes="100vw"
@@ -230,7 +228,7 @@ export default function HeroSection() {
           {/* Desktop Background */}
           <Image
             src="/under-the-stars/ssd.png"
-            alt="Under The Stars luxury 4 BHK gated villa entrance by SSD Housing in Rajankunte, North Bangalore"
+            alt="Under The Stars luxury villa exterior and gated entrance in Rajankunte, Bangalore"
             fill
             priority
             sizes="100vw"
@@ -274,17 +272,17 @@ export default function HeroSection() {
 
             {/* HEADLINE */}
             <h1 className="mt-3.5 sm:mt-4 uts-serif text-[24px] sm:text-3xl lg:text-[38px] xl:text-[44px] font-semibold leading-[1.16] tracking-tight text-[#2B221B]">
-              Under The Stars by SSD Housing – Premium 4 BHK Villas in Rajankunte, Bangalore
+              Under The Stars by SSD Housing – Premium 4 BHK Villas in North Bangalore
             </h1>
 
             <p className="sr-only">
               UNDER THE STARS — Room for Life. Space to Belong. A Project By SSD
-              Housing, Promoted By Vinra Group (Vinra Estates).
+              Housing, Promoted By Vinra Estates.
             </p>
 
             {/* SUBTITLE */}
             <p className="mt-4 sm:mt-5 max-w-xl text-[13px] sm:text-[15px] lg:text-base font-medium text-[#3B312A] leading-relaxed">
-              Developed by SSD Housing and promoted by Vinra Group, Under The Stars offers 67 private 4 BHK G+2 villas starting from ₹2 Cr* onwards across <br />6 acres with 55% open space in Rajankunte, Bangalore.
+              Developed by SSD Housing and promoted by Vinra Estates, Under The Stars offers 67 private 4 BHK G+2 villas starting from ₹2 Cr* onwards across <br />6 acres with 55% open space in Rajankunte, Bangalore.
             </p>
 
             {/* 3-COLUMN ICON HIGHLIGHTS ROW */}
@@ -313,7 +311,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* TWO SIDE-BY-SIDE BUTTONS (BOOK A SITE VISIT + RAJANKUNTE LOCATION) */}
+            {/* TWO SIDE-BY-SIDE BUTTONS (BOOK A SITE VISIT + LOCATION) */}
             <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
               <button
                 type="button"
@@ -382,7 +380,7 @@ export default function HeroSection() {
                     PROMOTED BY
                   </p>
                   <p className="text-xs sm:text-sm font-bold text-[#2B221B]">
-                    Vinra Group (Vinra Estates)
+                    Vinra Estates
                   </p>
                 </div>
               </div>

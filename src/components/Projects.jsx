@@ -86,7 +86,7 @@ export default function Projects() {
           {/* SUBTEXT */}
           <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
             Thousands of luxury home enthusiasts just like you visit our
-            website. Explore featured communities including{" "}
+            website. Explore{" "}
             <Link
               href="/under-the-stars"
               className="text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
@@ -95,10 +95,17 @@ export default function Projects() {
             </Link>{" "}
             for{" "}
             <Link
-              href="/under-the-stars#specifications"
+              href="/under-the-stars#overview"
               className="text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
             >
-              SSD Housing villas in Bangalore
+              premium villas in Rajankunte, Bangalore
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/under-the-stars#villa-plans"
+              className="text-[#1E3D34] underline decoration-[#c9a14a] underline-offset-4 hover:text-[#B97715] transition"
+            >
+              explore 4 BHK villas in North Bangalore
             </Link>
             .
           </p>
@@ -115,13 +122,11 @@ export default function Projects() {
 
               const cardContent = (
                 <div
-                  className={`bg-white rounded-2xl overflow-hidden transition ${
-                    isSoldOut ? "cursor-default" : "cursor-pointer"
-                  } ${
-                    search && isMatched
+                  className={`bg-white rounded-2xl overflow-hidden transition ${isSoldOut ? "cursor-default" : "cursor-pointer"
+                    } ${search && isMatched
                       ? "shadow-[0_0_20px_rgba(185,119,21,0.45)] border border-[#B97715]"
                       : "shadow-sm hover:shadow-md"
-                  }`}
+                    }`}
                 >
                   <div className="relative h-56">
                     <Image
@@ -142,9 +147,8 @@ export default function Projects() {
                     {statusValue && (
                       <div className="absolute top-3 right-3 flex gap-2">
                         <span
-                          className={`backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full font-semibold capitalize ${
-                            isSoldOut ? "bg-red-600/90" : "bg-[#B97715]/90"
-                          }`}
+                          className={`backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full font-semibold capitalize ${isSoldOut ? "bg-red-600/90" : "bg-[#B97715]/90"
+                            }`}
                         >
                           {isSoldOut ? "Sold Out" : statusValue}
                         </span>

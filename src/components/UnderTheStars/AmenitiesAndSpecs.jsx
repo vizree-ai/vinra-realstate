@@ -151,15 +151,15 @@ export default function AmenitiesAndSpecs() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <p className="text-xs font-semibold tracking-[3px] uppercase text-[#9b7631]">
-              Lifestyle &amp; Amenities
+              Under The Stars Amenities and Specifications
             </p>
             <h2 className="mt-2 uts-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#0b1322]">
-              Every Day Comes With Something More.
+              Under The Stars Amenities
             </h2>
             <p className="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed">
-              Curated community spaces across the clubhouse, outdoor courts,
-              children&apos;s play trails, landscaped putting green, and pet park—all
-              confirmed in the Under The Stars brochure.
+              Curated community spaces across the clubhouse, outdoor sports
+              courts, children&apos;s play trails, landscaped putting green, and
+              pet park—all confirmed in the official Under The Stars brochure.
             </p>
           </div>
 
@@ -171,11 +171,10 @@ export default function AmenitiesAndSpecs() {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveAmenity(idx)}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
-                    activeAmenity === idx
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${activeAmenity === idx
                       ? "bg-[#0b1322] text-[#e6c884] shadow-md"
                       : "bg-[#FAF7F2] text-stone-700 border border-stone-200 hover:bg-stone-100"
-                  }`}
+                    }`}
                 >
                   <Icon size={15} />
                   <span>{cat.label}</span>
@@ -189,7 +188,7 @@ export default function AmenitiesAndSpecs() {
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
                 <Image
                   src={currentAmenity.image}
-                  alt={`Under The Stars clubhouse and community amenities — ${currentAmenity.label} in Rajankunte, North Bangalore`}
+                  alt={`Under The Stars gated community amenities — ${currentAmenity.label} in North Bangalore`}
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 58vw"
@@ -199,9 +198,8 @@ export default function AmenitiesAndSpecs() {
 
               {(currentAmenity.secondaryImage || currentAmenity.tertiaryImage) && (
                 <div
-                  className={`grid gap-3 ${
-                    currentAmenity.tertiaryImage ? "grid-cols-2" : "grid-cols-1"
-                  }`}
+                  className={`grid gap-3 ${currentAmenity.tertiaryImage ? "grid-cols-2" : "grid-cols-1"
+                    }`}
                 >
                   {currentAmenity.secondaryImage && (
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
@@ -219,7 +217,7 @@ export default function AmenitiesAndSpecs() {
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
                       <Image
                         src={currentAmenity.tertiaryImage}
-                        alt="Under The Stars agility pet park and outdoor community amenities in Rajankunte"
+                        alt="Under The Stars agility pet park and outdoor amenities in Rajankunte, Bangalore"
                         fill
                         loading="lazy"
                         sizes="350px"
@@ -272,10 +270,10 @@ export default function AmenitiesAndSpecs() {
               Specifications
             </p>
             <h2 className="mt-2 uts-serif text-4xl sm:text-5xl font-semibold text-[#0b1322]">
-              Thoughtful Details. Quality Finishes.
+              Under The Stars Amenities and Specifications
             </h2>
             <p className="mt-3 text-sm sm:text-base text-stone-600">
-              Engineered for longevity with trusted architectural brands across every level.
+              Engineered for longevity with trusted architectural brands across every villa level.
             </p>
           </div>
 

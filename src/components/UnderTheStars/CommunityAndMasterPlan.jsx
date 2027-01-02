@@ -70,23 +70,23 @@ export default function CommunityAndMasterPlan() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-[3px] uppercase text-[#9b7631]">
-              Project Overview
+              Under The Stars by SSD Housing
             </p>
             <h2 className="mt-3 uts-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#0b1322] leading-[1.08]">
-              A Community Designed Around Life.
+              67 Premium 4 BHK Villas Across 6 Acres.
             </h2>
             <p className="mt-5 text-base sm:text-lg text-stone-700 leading-relaxed">
               Planned by <strong>SSD Housing</strong> and promoted by{" "}
-              <strong>Vinra Group</strong> (Vinra Estates),{" "}
               <a
                 href="#specifications"
                 className="underline decoration-[#8C6E4B]/50 underline-offset-4 hover:text-[#5B432C] transition"
               >
                 Under The Stars project specifications
               </a>{" "}
-              reflect a low-density residential sanctuary where private
-              four-bedroom villa living meets generous landscaped greens and
-              shared neighbourhood spaces.
+              define a low-density gated community at Rajankunte, Bangalore in
+              North Bengaluru (near Yelahanka), where independent 4 BHK villa
+              living meets generous landscaped greens and shared neighbourhood
+              spaces.
             </p>
           </div>
 
@@ -117,22 +117,22 @@ export default function CommunityAndMasterPlan() {
           >
             <div className="lg:col-span-5 space-y-6">
               <h2 className="uts-serif text-4xl sm:text-5xl font-semibold text-[#0b1322] leading-[1.1]">
-                More Room for Everything That Matters.
+                Premium Villa Living in North Bangalore.
               </h2>
               <div className="h-[2px] w-16 bg-[#c9a65b]" />
               <p className="text-base text-stone-700 leading-relaxed">
-                Under The Stars by SSD Housing brings together spacious
-                four-bedroom villas, landscaped outdoor spaces and lifestyle
+                Under The Stars by SSD Housing brings together spacious 4 BHK
+                villas, landscaped outdoor spaces, and gated community
                 amenities. Located at{" "}
                 <a
                   href="#location"
                   className="underline decoration-[#8C6E4B]/50 underline-offset-4 hover:text-[#5B432C] transition"
                 >
-                  Under The Stars Rajankunte
-                </a>
-                , Bangalore, this residential community is designed around
-                family life, offering space for shared experiences and private
-                moments.
+                  Rajankunte, Bangalore
+                </a>{" "}
+                (off State Highway SH-09), this residential enclave is designed
+                around family life, offering independent villa living and
+                private terraces.
               </p>
               <p className="text-sm text-stone-600 leading-relaxed">
                 The enclave comprises 67 private 4 BHK villas nestled along shaded internal
@@ -146,7 +146,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-12 relative aspect-[16/9] overflow-hidden rounded-2xl shadow-lg">
                 <Image
                   src="/under-the-stars/community-aerial.webp"
-                  alt="Under The Stars luxury 4 BHK gated villa enclave aerial view in Rajankunte, North Bangalore"
+                  alt="Under The Stars by SSD Housing gated community villas in North Bangalore"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
@@ -156,7 +156,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-5 relative aspect-[766/732] overflow-hidden rounded-2xl shadow-md">
                 <Image
                   src="/under-the-stars/villa-exterior.webp"
-                  alt="Under The Stars luxury 4 BHK villa exterior in Rajankunte, North Bangalore"
+                  alt="Under The Stars luxury villa exterior in Rajankunte, Bangalore"
                   fill
                   sizes="(max-width: 1024px) 50vw, 24vw"
                   className="object-cover"
@@ -166,7 +166,7 @@ export default function CommunityAndMasterPlan() {
               <div className="sm:col-span-7 relative min-h-[220px] overflow-hidden rounded-2xl shadow-md">
                 <Image
                   src="/under-the-stars/villa-streetscape.webp"
-                  alt="Under The Stars 4 BHK villa streetscape and landscaped avenues in Rajankunte, North Bangalore"
+                  alt="Under The Stars 4 BHK independent villas and landscaped avenues in North Bangalore"
                   fill
                   sizes="(max-width: 1024px) 50vw, 34vw"
                   className="object-cover"
@@ -243,7 +243,7 @@ export default function CommunityAndMasterPlan() {
               <div className="relative w-full h-[360px] sm:h-[460px] md:h-[600px]">
                 <Image
                   src="/under-the-stars/master-plan.webp"
-                  alt="Under The Stars master plan showing 67 luxury 4 BHK villas and clubhouse across 6 acres in Rajankunte, North Bangalore"
+                  alt="Under The Stars 67 villa master plan across 6 acres in Rajankunte, Bangalore"
                   fill
                   sizes="(max-width: 1024px) 100vw, 1200px"
                   className={`object-cover md:object-contain transition-all duration-700 ${masterPlanUnlocked
@@ -371,7 +371,7 @@ export default function CommunityAndMasterPlan() {
           >
             <Image
               src="/under-the-stars/master-plan.webp"
-              alt="Under The Stars full-resolution master plan layout in Rajankunte, North Bangalore"
+              alt="Under The Stars full-resolution 67 villa master plan layout in North Bangalore"
               fill
               sizes="100vw"
               className="object-contain p-2"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import HomeContactControls from "./HomeContactControls";
 import HomeSearch from "./HomeSearch";
 import LazyProjects from "./LazyProjects";
@@ -45,6 +46,24 @@ export default function MainPage() {
               Thousands of people are already exploring homes{" "}
               <br className="hidden md:block" />
               with us - join them.
+            </p>
+
+            <p className="mt-3 text-sm text-[#fff6cf]/90">
+              Featured Villa Project:{" "}
+              <Link
+                href="/under-the-stars"
+                className="underline decoration-[#D8A33B] underline-offset-4 hover:text-white transition"
+              >
+                Explore 4 BHK villas in North Bangalore
+              </Link>{" "}
+              at{" "}
+              <Link
+                href="/under-the-stars#location"
+                className="underline decoration-[#D8A33B] underline-offset-4 hover:text-white transition"
+              >
+                Under The Stars by SSD Housing
+              </Link>
+              .
             </p>
 
             <HomeSearch />

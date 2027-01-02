@@ -88,12 +88,12 @@ export default function VillasAndPlans() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="mt-2 uts-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-white leading-tight">
-              Homes That Give You More Space to Live.
+              Under The Stars Villa Floor Plans
             </h2>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Preview 2 representative 4 BHK G+2 villa typologies spanning Ground,
-              First, and Second levels with private terraces, or download the
-              complete 67-villa architectural dossier.
+              Preview 2 representative 4 BHK G+2 independent villa layouts spanning
+              Ground, First, and Second levels with private terraces, or download
+              the complete 67-villa architectural floor plan dossier.
             </p>
           </div>
 
@@ -102,81 +102,79 @@ export default function VillasAndPlans() {
             {CURATED_FLOOR_PLANS.map((plan) => {
               const isBlurred = plan.id === "site-28" && !plansUnlocked;
               return (
-              <article
-                key={plan.id}
-                className="rounded-2xl bg-[#101c30] border border-white/10 overflow-hidden flex flex-col justify-between hover:border-[#c9a65b]/50 transition"
-              >
-                <div>
-                  {/* ACTUAL BROCHURE FLOOR PLAN THUMBNAIL */}
-                  <div
-                    onClick={() =>
-                      isBlurred &&
-                      openEnquiry(
-                        `${plan.tier} — ${plan.title} (${plan.plotSize}, ${plan.totalArea})`,
-                        "Floor Plans"
-                      )
-                    }
-                    className={`relative aspect-[16/10] w-full bg-[#FAF7F2] overflow-hidden ${
-                      isBlurred ? "cursor-pointer" : ""
-                    }`}
-                  >
-                    <Image
-                      src={plan.img}
-                      alt={`Under The Stars villa floor plan — ${plan.tier} (${plan.plotSize}, ${plan.totalArea})`}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className={`object-contain p-3 transition-all duration-500 ${
-                        isBlurred ? "blur-[6px] scale-[1.02]" : "blur-0 scale-100"
-                      }`}
-                    />
-                    <span className="absolute top-3 left-3 z-10 rounded-full bg-[#0b1322]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[1.5px] text-[#e6c884] shadow">
-                      {plan.tier}
-                    </span>
-                  </div>
+                <article
+                  key={plan.id}
+                  className="rounded-2xl bg-[#101c30] border border-white/10 overflow-hidden flex flex-col justify-between hover:border-[#c9a65b]/50 transition"
+                >
+                  <div>
+                    {/* ACTUAL BROCHURE FLOOR PLAN THUMBNAIL */}
+                    <div
+                      onClick={() =>
+                        isBlurred &&
+                        openEnquiry(
+                          `${plan.tier} — ${plan.title} (${plan.plotSize}, ${plan.totalArea})`,
+                          "Floor Plans"
+                        )
+                      }
+                      className={`relative aspect-[16/10] w-full bg-[#FAF7F2] overflow-hidden ${isBlurred ? "cursor-pointer" : ""
+                        }`}
+                    >
+                      <Image
+                        src={plan.img}
+                        alt={`Under The Stars 4 BHK villa floor plan — ${plan.tier} (${plan.plotSize}, ${plan.totalArea})`}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className={`object-contain p-3 transition-all duration-500 ${isBlurred ? "blur-[6px] scale-[1.02]" : "blur-0 scale-100"
+                          }`}
+                      />
+                      <span className="absolute top-3 left-3 z-10 rounded-full bg-[#0b1322]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[1.5px] text-[#e6c884] shadow">
+                        {plan.tier}
+                      </span>
+                    </div>
 
-                  {/* EXACT DIMENSIONS & AREA SPECS */}
-                  <div className="p-6">
-                    <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
-                      <div>
+                    {/* EXACT DIMENSIONS & AREA SPECS */}
+                    <div className="p-6">
+                      <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+                        <div>
 
-                        <h3 className="mt-1 uts-serif text-2xl sm:text-3xl font-semibold text-white">
-                          {plan.totalArea}
-                        </h3>
+                          <h3 className="mt-1 uts-serif text-2xl sm:text-3xl font-semibold text-white">
+                            {plan.totalArea}
+                          </h3>
+                        </div>
+
                       </div>
 
+                      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-300">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Maximize2 size={13} className="text-[#c9a65b]" />
+                          Dimensions: <strong className="text-white">{plan.plotSize}</strong>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Layers size={13} className="text-[#c9a65b]" />4 BHK G+2
+                        </span>
+                      </div>
+
+
                     </div>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-300">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Maximize2 size={13} className="text-[#c9a65b]" />
-                        Dimensions: <strong className="text-white">{plan.plotSize}</strong>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Layers size={13} className="text-[#c9a65b]" />4 BHK G+2
-                      </span>
-                    </div>
-
-
                   </div>
-                </div>
 
-                <div className="px-6 pb-6 flex gap-3">
+                  <div className="px-6 pb-6 flex gap-3">
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openEnquiry(
-                        `${plan.tier} — ${plan.title} (${plan.plotSize}, ${plan.totalArea})`,
-                        "Floor Plans"
-                      )
-                    }
-                    className="flex-1 rounded-xl bg-[#c9a65b] hover:bg-[#d8b872] py-2.5 text-xs font-bold text-[#091220] transition cursor-pointer"
-                  >
-                    Get Price &amp; Plan
-                  </button>
-                </div>
-              </article>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEnquiry(
+                          `${plan.tier} — ${plan.title} (${plan.plotSize}, ${plan.totalArea})`,
+                          "Floor Plans"
+                        )
+                      }
+                      className="flex-1 rounded-xl bg-[#c9a65b] hover:bg-[#d8b872] py-2.5 text-xs font-bold text-[#091220] transition cursor-pointer"
+                    >
+                      Get Price &amp; Plan
+                    </button>
+                  </div>
+                </article>
               );
             })}
           </div>
@@ -257,7 +255,7 @@ export default function VillasAndPlans() {
                 >
                   <Image
                     src={item.src}
-                    alt={`${item.title} — Under The Stars 4 BHK villas in Rajankunte, North Bangalore`}
+                    alt={`${item.title} — Under The Stars by SSD Housing in North Bangalore`}
                     fill
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 45vw"
@@ -357,7 +355,7 @@ export default function VillasAndPlans() {
             <div className="relative h-[70vh] w-full">
               <Image
                 src={FEATURED_GALLERY[galleryLightboxIdx].src}
-                alt={`${FEATURED_GALLERY[galleryLightboxIdx].title} — Under The Stars Rajankunte`}
+                alt={`${FEATURED_GALLERY[galleryLightboxIdx].title} — Under The Stars Rajankunte, Bangalore`}
                 fill
                 sizes="100vw"
                 className="object-contain"

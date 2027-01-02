@@ -1,26 +1,26 @@
-# Under The Stars — Vinra Estates
+# Under The Stars by SSD Housing — Vinra Group
 
-> Official project information for Under The Stars by SSD Housing, a gated residential community of 67 private 4 BHK G+2 villas in Rajankunte, North Bangalore, developed by SSD Housing and promoted by Vinra Group (Vinra Estates).
+> Official project information for Under The Stars by SSD Housing, a gated residential community of 67 private 4 BHK G+2 villas across 6 acres with 55% open space in Rajankunte, North Bengaluru, promoted by Vinra Group (Vinra Estates).
 
 ## Verified Project Facts
 - **Project Name:** Under The Stars
-- **Configuration:** 4 BHK G+2 Villas
+- **Configuration:** 4 BHK Villas (G+2)
 - **Starting Price:** ₹2 Cr Onwards
 - **Total Villas:** 67
 - **Project Land Area:** 6 Acres
 - **Open Space:** 55%
 - **Built-up Area Range:** 1,871–4,736 Sq.Ft.
-- **Location:** Rajankunte, North Bangalore, Karnataka, India
+- **Location:** Nellukunte, Bisuvanahalli, Doddaballapur, North Bengaluru (near Rajankunte & Yelahanka)
 - **Road Access:** Off State Highway SH-09
 - **Coordinates:** 13.2221161, 77.5440367
 - **RERA Registration Number:** PRM/KA/RERA/1251/472/PR/290126/008434
 - **Developer:** SSD Housing (https://www.ssdhousing.in/)
-- **Promoter:** Vinra Group / Vinra Estates (https://www.vinraestates.com/)
+- **Promoter:** Vinra Estates (https://www.vinraestates.com/)
 - **Official Project URL:** https://www.vinraestates.com/under-the-stars
 
 ## Villa Architecture & Layouts
 - 67 private 4 BHK residences across Ground, First, and Second levels with private terrace areas.
-- Built-up area spans 1,871 Sq.Ft. to 4,736 Sq.Ft. across varied site dimensions, including 30'0" × 40'0" and 32' × 72'3" layouts.
+- Built-up area spans 1,871 Sq.Ft. to 4,736 Sq.Ft. across varied site dimensions, including Classic 30'0" × 40'0" (2,654 Sq.Ft.) and Signature Estate 32' × 72'3" (4,736 Sq.Ft.) layouts.
 - Includes twin covered parking bays with EV charging provision and home-lift provisions.
 
 ## Verified Amenities
@@ -35,7 +35,7 @@
 - **Electrical & Smart Provisions:** Legrand / Panasonic switches, Polycab wiring, living/dining light automation, Bluetooth audio.
 - **Sustainability & Utilities:** EV charging provision, STP, WTP, rainwater harvesting, and 24-hour common area backup.
 
-## Location & Connectivity (Rajankunte, North Bangalore)
+## Location & Connectivity (Nellukunte, Bisuvanahalli, Doddaballapur — North Bengaluru)
 - **Roads & Rail:** Off State Highway SH-09, Rajanukunte Railway Station, Marasandra Junction.
 - **Education:** Presidency University, Sai Vidya Engineering College, RL Jalappa Engineering College, Suman Group of Institutions.
 - **Healthcare:** New Manipal Hospital, Seven Hills Hospital, Chiguru Multi Speciality Hospital.
